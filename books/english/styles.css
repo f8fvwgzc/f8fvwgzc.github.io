@@ -55,6 +55,7 @@ html[data-book="coding"]           { --h: 50;  --c: 0.15; }
 html[data-book="ontology"]         { --h: 200; --c: 0.1;  }
 html[data-book="computer-science"] { --h: 285; --c: 0.18; }
 html[data-book="cedar"]            { --h: 115; --c: 0.12; }
+html[data-book="terraform"]        { --h: 265; --c: 0.16; }
 html[data-book="demo"]             { --h: 250; --c: 0.15; }
 
 html[data-size="s"]  { --text: 1rem; }

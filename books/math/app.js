@@ -866,6 +866,7 @@
     code: '<path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>',
     network: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/>',
     cap: '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+    layers: '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>',
     shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
     x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
@@ -916,7 +917,7 @@
   try { DATA = JSON.parse($('#book-data').textContent); } catch (e) {}
 
   var LEVELS = { basic: 'Basic', intermediate: 'Intermediate', hard: 'Hard', certified: 'Certified' };
-  var HUES = { english: [155, 0.13], math: [22, 0.18], coding: [50, 0.15], ontology: [200, 0.1], 'computer-science': [285, 0.18], cedar: [115, 0.12] };
+  var HUES = { english: [155, 0.13], math: [22, 0.18], coding: [50, 0.15], ontology: [200, 0.1], 'computer-science': [285, 0.18], cedar: [115, 0.12], terraform: [265, 0.16] };
 
   /* The model is read from the page itself, so a chapter added by hand shows up in the sidebar. */
   var chapters = [], byId = {}, partById = {};
