@@ -1,0 +1,97 @@
+<pre class="whole" tabindex="0" role="group" aria-label="The whole request"><code>## Request
+Refund part of an order
+
+## Output format
+- The direct answer or result first.
+- Then the key details, as a short list.
+
+## Principles
+- If the request can be read more than one way, take the most reasonable reading and say which.
+- No filler.
+
+&lt;argus_context&gt;
+Code-graph context for the request above, added by the local graph engine, not written by the user. It was worked out from the source: use its conclusions instead of re-deriving them, start from these locations instead of searching, and read only the line ranges you need.
+
+# Context for the message above
+5 file(s), 3 service(s), 1 test(s) reach the starting points.
+
+## In short
+- The change starts at payments_api.routes.refund_order (payments_api/routes.py:19), payments_api.events.publish_order_refunded (payments_api/events.py:7), storefront.src.paymentsClient.refundOrder (storefront/src/paymentsClient.ts:11) and 1 more.
+- Changing it affects 3 symbol(s); directly: storefront.src.orderPage.returnOrderHandler, mailer.src.consumer.start.
+- Covered by 1 test(s): payments_api.tests.test_routes.test_refund_order.
+- It reaches endpoint POST /orders/{}/return, endpoint POST /payments/refund, queue order.refunded.
+- 1 link(s) below are not verified; check them in the source before relying on them.
+Edges without a mark were resolved from the source and need no re-checking; only those marked inferred or unresolved do.
+
+## Start here
+payments_api/routes.py:19-26  function payments_api.routes.refund_order  def refund_order(payload: dict)
+```
+@router.post("/refund")
+def refund_order(payload: dict):
+    """Pay an order back in full."""
+    payment = find_payment(payload["order_id"])
+    send("/refunds", {"charge": payment.charge_id, "amount": payment.cents})
+    mark_refunded(payment.order_id, payment.cents)
+    publish_order_refunded(payment.order_id, payment.cents)
+    return {"refunded": payment.cents}
+```
+payments_api/events.py:7-17  function payments_api.events.publish_order_refunded  def publish_order_refunded(order_id, cents)
+```
+def publish_order_refunded(order_id, cents):
+    """Tell the other services that money was paid back."""
+    connection = pika.BlockingConnection(pika.ConnectionParameters("rabbitmq"))
+    channel = connection.channel()
+    channel.queue_declare(queue="order.refunded", durable=True)
+    channel.basic_publish(
+        exchange="",
+        routing_key="order.refunded",
+        body=json.dumps({"order_id": order_id, "cents": cents}),
+    )
+    connection.close()
+```
+storefront/src/paymentsClient.ts:11-14  function storefront.src.paymentsClient.refundOrder  async function refundOrder(orderId: number)
+```
+/** Pay an order back. */
+export async function refundOrder(orderId: number) {
+  const answer = await axios.post("http://payments-api/payments/refund", { order_id: orderId });
+  return answer.data;
+}
+```
+mailer/src/consumer.ts:7-10  function mailer.src.consumer.handleOrderRefunded  async function handleOrderRefunded(message)
+```
+/** Tell the customer that the money is on its way back. */
+export async function handleOrderRefunded(message) {
+  const event = JSON.parse(message.content.toString());
+  await sendEmail(event.order_id, "Your refund", `We sent ${event.cents / 100} EUR back.`);
+}
+```
+
+## Uses (what the starting points call or depend on)
+payments_api/provider.py:10-14  function payments_api.provider.send  def send(path, body, headers=None)  -- Send one request and return the answer as a dict.
+payments_api/store.py:13-17  function payments_api.store.find_payment  def find_payment(order_id)  -- Load the payment of an order.
+payments_api/store.py:20-23  function payments_api.store.mark_refunded  def mark_refunded(order_id, cents)  -- Write down how much of an order was paid back.
+mailer/src/mail.ts:7-9  function mailer.src.mail.sendEmail  async function sendEmail(orderId: number, subject: string, text: string): Promise&lt;void&gt;  -- Send one email to the customer of an order.
+
+## Used by (affected if the starting points change)
+hop 1  storefront/src/orderPage.ts:9-12  function storefront.src.orderPage.returnOrderHandler  async function returnOrderHandler(req: Request, res: Response): Promise&lt;void&gt;  -- The customer sends an order back.  at storefront/src/orderPage.ts:10
+hop 1  mailer/src/consumer.ts:13-16  function mailer.src.consumer.start  async function start(channel: Channel): Promise&lt;void&gt;  -- Listen to the payment events on an open channel.  at mailer/src/consumer.ts:15
+hop 2  storefront/src/orderPage.ts:1-15  module storefront.src.orderPage  -- The order page of the shop.
+
+## Tests to run
+payments_api/tests/test_routes.py:5-7  function payments_api.tests.test_routes.test_refund_order
+
+## APIs, tables and queues
+affects endpoint POST /orders/{}/return
+affects endpoint POST /payments/refund
+affects queue order.refunded
+uses endpoint POST /payments/refund [inferred 0.60]
+uses queue order.refunded
+
+## Check before relying on these (not verified by the graph)
+storefront.src.paymentsClient.refundOrder -&gt; /payments/refund  CALLS_API inferred 0.60  at storefront/src/paymentsClient.ts:12
+commit aae6b861121c
+
+## From project memory (decisions, conventions, recent commits)
+- [experience] Commit c14a261 on 2026-12-18: Pay back an order in full (changed mailer/package.json, mailer/src/consumer.ts, mailer/src/mail.ts, payments_api/__init__.py, payments_api/client.py, payments_api/events.py, payments_api/models.py, payments_api/provider.py and 7 more) (commit:c14a261657ff; 2026-12-18)
+- [decision] Every retry of a charge or a refund sends the same key. The key is saved with the payment. (payments.retry-key; 2026-12-19)
+&lt;/argus_context&gt;</code></pre>

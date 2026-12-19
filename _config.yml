@@ -1,7 +1,7 @@
 # Site settings. Edit, commit and push: GitHub rebuilds the site in about a minute.
 
 title: f8idea
-tagline: Ideas, notes and things worth writing down.   # the big line on the home page
+tagline: Ideas, notes and things worth writing down.   # the big line on the blog page
 description: A personal blog of ideas, notes and things worth writing down.   # shown in search results and link previews
 author: f8fvwgzc
 github_username: f8fvwgzc
@@ -10,8 +10,20 @@ url: "https://f8fvwgzc.github.io"
 baseurl: ""
 lang: en
 
+# The Argus download. Change these lines when a new version is out.
+argus:
+  version: 0.1.0
+  file: Argus-0.1.0-arm64.dmg
+  size: 33 MB
+  sha256: a2da30900379a9aaa982b13550b340bdfbfcd75daea4010801e0770e976a79c6
+  dmg_url: https://github.com/f8fvwgzc/argus/releases/download/v0.1.0/Argus-0.1.0-arm64.dmg
+  release_url: https://github.com/f8fvwgzc/argus/releases/tag/v0.1.0
+  repo_url: https://github.com/f8fvwgzc/argus
+
 # Links in the top-right corner of every page.
 nav:
+  - title: Argus
+    url: /
   - title: Books
     url: /books/
   - title: About

@@ -1,0 +1,14 @@
+<ol class="adds">
+<li class="add"><div class="add__text"><p class="add__h">## In short</p><p class="cut" title="Lines left out">…</p><p>- Changing it affects 3 symbol(s); directly: storefront.<wbr>src.<wbr>orderPage.<wbr>returnOrderHandler, mailer.<wbr>src.<wbr>consumer.<wbr>start.</p><p>- Covered by 1 test(s): payments_api.<wbr>tests.<wbr>test_routes.<wbr>test_refund_order.</p></div><p class="add__note"><b>What the change touches.</b> Worked out before the model starts.</p></li>
+<li class="add"><div class="add__text"><p class="add__h">## Start here</p><p>payments_api/<wbr>routes.<wbr>py:19-26  function payments_api.<wbr>routes.<wbr>refund_order  def refund_order(payload: dict)</p><pre tabindex="0" role="group" aria-label="The code Argus added"><code>@router.post("/refund")
+def refund_order(payload: dict):
+    """Pay an order back in full."""
+    payment = find_payment(payload["order_id"])
+    send("/refunds", {"charge": payment.charge_id, "amount": payment.cents})
+    mark_refunded(payment.order_id, payment.cents)
+    publish_order_refunded(payment.order_id, payment.cents)
+    return {"refunded": payment.cents}</code></pre></div><p class="add__note"><b>The code itself.</b> With its file and lines, so the model can start there.</p></li>
+<li class="add"><div class="add__text"><p class="add__h">## Used by (affected if the starting points change)</p><p class="cut" title="Lines left out">…</p><p>hop 1  mailer/<wbr>src/<wbr>consumer.<wbr>ts:13-16  function mailer.<wbr>src.<wbr>consumer.<wbr>start  async function start(channel: Channel): Promise&lt;void&gt;  -- Listen to the payment events on an open channel.  at mailer/<wbr>src/<wbr>consumer.<wbr>ts:15</p></div><p class="add__note"><b>Another service.</b> It reads the queue this code writes to. Argus read both ends in the source.</p></li>
+<li class="add is-guess"><div class="add__text"><p class="add__h">## Check before relying on these (not verified by the graph)</p><p>storefront.<wbr>src.<wbr>paymentsClient.<wbr>refundOrder -&gt; /payments/<wbr>refund  CALLS_API inferred 0.60  at storefront/<wbr>src/<wbr>paymentsClient.<wbr>ts:12</p></div><p class="add__note"><b>A guess, and marked as one.</b> The address matches by name. Argus tells the model to check it.</p></li>
+<li class="add"><div class="add__text"><p class="add__h">## From project memory (decisions, conventions, recent commits)</p><p class="cut" title="Lines left out">…</p><p>- [decision] Every retry of a charge or a refund sends the same key. The key is saved with the payment. (payments.<wbr>retry-key; 2026-12-19)</p></div><p class="add__note"><b>A stored decision.</b> The same one as in the film. For this recording it was stored by hand.</p></li>
+</ol>

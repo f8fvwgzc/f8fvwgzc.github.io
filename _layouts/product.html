@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1b1f" media="(prefers-color-scheme: dark)">
+  <title>{{ page.title | escape }}</title>
+  {% seo title=false %}
+  {% feed_meta %}
+  <script>(function(r,w){try{if(localStorage.getItem('argus-motion')==='on')r.dataset.motion='on'}catch(e){}if(w.matchMedia('(min-width:900px) and (min-height:620px)').matches)r.classList.add('has-film')})(document.documentElement,window)</script>
+  <link rel="icon" href="{{ '/assets/argus/icon-32.png' | relative_url }}" type="image/png" sizes="32x32">
+  <link rel="icon" href="{{ '/assets/argus/icon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ '/assets/argus/icon-180.png' | relative_url }}">
+  <link rel="preload" as="image" type="image/webp" href="{{ '/assets/argus/shots/start-light.webp' | relative_url }}" media="(prefers-color-scheme: light)">
+  <link rel="preload" as="image" type="image/webp" href="{{ '/assets/argus/shots/start-dark.webp' | relative_url }}" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="{{ '/assets/argus/argus.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script defer src="{{ '/assets/argus/argus.js' | relative_url }}?v={{ site.time | date: '%s' }}" onerror="document.documentElement.classList.remove('has-film')"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-current="page"><img src="{{ '/assets/argus/icon.svg' | relative_url }}" alt="" width="28" height="28">Argus</a>
+    <nav aria-label="Site">
+      <a href="{{ '/blog/' | relative_url }}">Blog</a>
+      <a href="{{ '/books/' | relative_url }}">Books</a>
+      <a href="{{ '/about/' | relative_url }}">About</a>
+    </nav>
+  </header>
+
+  <main id="main">
+{{ content }}
+  </main>
+
+  <footer class="foot">
+    <div class="foot__text">
+      <p>Argus {{ site.argus.version }} by {{ site.author }}. MIT license. Includes code from other open-source projects: <a href="{{ site.argus.repo_url }}/blob/v{{ site.argus.version }}/THIRD_PARTY_NOTICES.md">third-party notices</a>.</p>
+      <p>Argus works with Codex, Claude, the OpenAI and Anthropic APIs and GitHub. It is not affiliated with OpenAI, Anthropic, GitHub or Apple.</p>
+      <p>This page has no trackers and loads nothing from other hosts.</p>
+    </div>
+    <nav class="foot__links" aria-label="More">
+      <a href="{{ site.argus.repo_url }}">Source on GitHub</a>
+      <a href="{{ '/blog/' | relative_url }}">Blog</a>
+      <a href="{{ '/books/' | relative_url }}">Books</a>
+      <a href="{{ '/about/' | relative_url }}">About</a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </nav>
+  </footer>
+</body>
+</html>

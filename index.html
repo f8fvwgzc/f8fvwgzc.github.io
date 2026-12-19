@@ -1,3 +1,217 @@
 ---
-layout: home
+layout: product
+title: "Argus: a Mac app for your coding agents"
+description: Argus puts Codex and Claude to work on your issues, each in its own git worktree. You decide what to commit. For Apple silicon, macOS 13.3 or later.
+image:
+  path: /assets/argus/share.png
+  width: 1200
+  height: 630
+  alt: Argus for Mac. Let your agents work. Keep one eye open.
 ---
+{% assign a = site.argus %}
+<section class="open grid" id="top">
+  <h1>Let your agents work.<br>Keep one eye open.</h1>
+  <div class="open__side">
+    <p class="lead">Argus is a Mac app that puts Codex and Claude to work on your issues. You decide what to commit.</p>
+    <p class="cta">
+      <a class="btn" href="{{ a.dmg_url }}" data-download>Download for Mac</a>
+      <button class="btn btn--quiet play" type="button">Play the film, 40&nbsp;s</button>
+      <button class="btn btn--quiet share" type="button" hidden>Send this page to my Mac</button>
+    </p>
+    <p class="small">Argus&nbsp;{{ a.version }}, {{ a.size | replace: ' ', '&nbsp;' }}. Apple silicon, macOS&nbsp;13.3 or later. Not notarized by Apple, so macOS asks you to allow it once.<span class="phone"> Open this page on your Mac to install it.</span></p>
+  </div>
+</section>
+
+<section class="film" id="film" aria-labelledby="film-title">
+  <h2 class="sr" id="film-title">One issue, from start to finish</h2>
+  <div class="frame">
+    <ol class="beats">
+      <li class="beat is-on" id="write">
+        <figure class="shot shot--1 shot--lens"><div class="shot__in"><div class="win">{% include argus/shot.html name="start" w="2360" h="1520" first=true alt="The board of the project checkout in Argus. In the Todo column a new issue has the title: Never charge a customer twice." %}<span class="type" aria-hidden="true"><picture><source media="(prefers-color-scheme: dark)" srcset="{{ '/assets/argus/shots/type-dark.webp' | relative_url }}"><img src="{{ '/assets/argus/shots/type-light.webp' | relative_url }}" width="486" height="630" alt=""></picture></span></div></div>{% include argus/lash.html %}</figure>
+        <div class="words grid"><h3>It starts with one sentence.</h3><div><p>Every project has a board. Press +, type what you need and press Enter. Link a context to the issue, such as a requirement, a decision or a meeting transcript, and the model reads it too.</p><p class="small note">The screens are the app itself. The project and the answers are a demo.</p></div></div>
+      </li>
+      <li class="beat" id="plan">
+        <figure class="shot shot--2"><div class="shot__in"><div class="win win--s">{% include argus/shot.html name="plan" w="1880" h="1240" alt="Issue 14 in Argus with its plan: the goal and the files to change." %}</div></div></figure>
+        <div class="words grid"><h3>The plan comes first. Nothing changes yet.</h3><p>Press Make plan. Argus gives the model a brief: earlier work and, once the code graph is ready, the facts of the project and the code that matters. You can edit the plan.</p></div>
+      </li>
+      <li class="beat" id="work">
+        <figure class="shot shot--3"><div class="shot__in"><div class="win">{% include argus/shot.html name="work-a" class="a" w="2360" h="1520" alt="" %}{% include argus/shot.html name="work-b" class="b" w="2360" h="1520" alt="The same issue while the model works. It shows its own branch, its own worktree folder and a Stop button." %}</div></div></figure>
+        <div class="words grid"><h3>The work gets a folder of its own.</h3><p>Press Start work. Argus makes a git worktree on a new branch, and Codex or Claude works there. Your own project folder stays as it is. Up to four issues can run at once, and Stop works at any time.</p></div>
+      </li>
+      <li class="beat" id="check">
+        <figure class="shot shot--4"><div class="shot__in"><div class="win">{% include argus/shot.html name="check" w="2360" h="1520" alt="The changed files of the worktree and the changed lines of client.py. A payment that timed out is now sent again." %}</div></div></figure>
+        <div class="words grid"><h3>Then it waits for you.</h3><p>Look at every changed file, line by line. Argus never commits, merges or pushes. That stays your decision.</p></div>
+      </li>
+      <li class="beat" id="review">
+        <figure class="shot shot--5"><div class="shot__in"><div class="win win--s">{% include argus/shot.html name="review-a" class="a" w="1880" h="1240" alt="" %}{% include argus/shot.html name="review-b" class="b" w="1880" h="1240" alt="A code review in Argus with the result Changes needed. The open finding quotes the line that makes a new key for every retry." %}</div></div></figure>
+        <div class="words grid"><h3>The review quotes one line. It could still charge twice.</h3><p>A review agent follows the change through the code graph. A finding must quote the code it is about. If the quote is not in the file, Argus refuses the finding. Reviews need an OpenAI or Anthropic API key.</p></div>
+      </li>
+      <li class="beat" id="remember">
+        <figure class="shot shot--6"><div class="shot__in"><div class="win win--s">{% include argus/shot.html name="recall-a" class="a" w="1880" h="1240" alt="" %}{% include argus/shot.html name="recall-b" class="b" w="1880" h="1240" alt="Issue 21, Refund part of an order. The model has looked up the stored decision: every retry of a charge or a refund sends the same key." %}</div></div></figure>
+        <div class="words grid"><h3>The next issue already knows.</h3><p>Tell the model what the review found and press Continue work. The key is fixed, and the model stores the decision on your Mac. A later issue can start with it, with the same model or another one.</p></div>
+      </li>
+    </ol>
+    <div class="bar" role="group" aria-label="The film">
+      <button class="run" type="button">Play</button>
+      <button class="tab is-on" type="button" aria-current="step">Write</button>
+      <button class="tab" type="button">Plan</button>
+      <button class="tab" type="button">Work</button>
+      <button class="tab" type="button">Check</button>
+      <button class="tab" type="button">Review</button>
+      <button class="tab" type="button">Remember</button>
+      <button class="motion" type="button" hidden>Turn motion on</button>
+      <span class="small bar__note">The screens are the app itself. The project and the answers are a demo.</span>
+    </div>
+  </div>
+</section>
+
+<section class="request" id="request">
+  <div class="grid head">
+    <h2 class="say">You type five words.<br>Argus adds what it knows.</h2>
+    <p>Connect Codex with one button, and its requests go through Argus on your Mac. This one was typed in the demo project and recorded on its way to the model. On the board, every model gets a brief of the same kind.</p>
+  </div>
+  <p class="typed"><span>Refund part of an order</span> <small>23 characters typed, 5,610 with what Argus added</small></p>
+  {% include argus/recording.html %}
+  <p class="after">The request gets longer, and the code is there before the model starts.</p>
+  <p class="small">Recorded on 19 December 2026 with Argus&nbsp;0.1.0. These are parts of it, word for word. A script typed the request and took the place of the model provider. The decision was stored by hand before.</p>
+  <details class="fold"><summary>Show all 5,610 characters</summary>{% include argus/whole.html %}</details>
+
+  <div class="three">
+    <div>
+      <h3>36 programming languages</h3>
+      <p>Argus reads definitions and calls in all of them. Web routes, database tables and queues it follows in Python, TypeScript and JavaScript.</p>
+      <details class="fold"><summary>See the list</summary><p>Python, TypeScript, JavaScript, Rust, Go, Java, Kotlin, Scala, Groovy, C, C++, CUDA, C#, Swift, Objective-C, Dart, Ruby, PHP, Perl, Lua, Luau, Bash, PowerShell, R, Julia, Elixir, Erlang, Gleam, Haskell, OCaml, F#, Elm, Clojure, Zig, Nix, Solidity.</p></details>
+    </div>
+    <div>
+      <h3>10 tools for the model</h3>
+      <p>It can find code, follow a call path, see what a change affects and look up a decision. Nine only read. One writes, and only to Argus’s own memory.</p>
+    </div>
+    <div>
+      <h3>What else happens to a Codex request</h3>
+      <p>Argus takes filler words such as please and thanks out of your request, puts it into a template for its kind of task, and shortens long tool output. Each rule for tool output has a switch. The cleaning and the template have none in 0.1.0, but the template is a file you can edit. The Prompts page shows both texts. If Argus cannot rewrite a request, it sends your original.</p>
+    </div>
+  </div>
+</section>
+
+<section class="models" id="models">
+  <div class="grid">
+    <div class="models__text">
+      <h2>You choose which AI does what.</h2>
+      <p>Set a default, or a rule for a project, a context, a status or a kind of work. Your choice on an issue always wins, and Argus says why a model was used.</p>
+    </div>
+    <figure class="rules" tabindex="0" role="group" aria-label="Picture of the model rules"><div class="rules__in">{% include argus/shot.html name="rules" late=true w="1640" h="1200" alt="The card Which model does the work in the settings of Argus. A default and two rules, each written as a sentence with menus." %}</div></figure>
+  </div>
+  <table role="table">
+    <caption class="sr">What each connection can do in Argus 0.1.0</caption>
+    <thead role="rowgroup"><tr role="row"><td role="cell"><span class="sr">Connection</span></td><th role="columnheader" scope="col">You need</th><th role="columnheader" scope="col">Ask and plan</th><th role="columnheader" scope="col">Change files</th><th role="columnheader" scope="col">Review code</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><th role="rowheader" scope="row">Codex</th><td role="cell">The Codex command-line tool, signed in on this Mac</td><td role="cell" data-k="Ask and plan" class="yes">Yes</td><td role="cell" data-k="Change files" class="yes">Yes</td><td role="cell" data-k="Review code">No</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Claude</th><td role="cell">The Claude Code command-line tool, signed in on this Mac</td><td role="cell" data-k="Ask and plan" class="yes">Yes</td><td role="cell" data-k="Change files" class="yes">Yes</td><td role="cell" data-k="Review code">No</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">OpenAI API</th><td role="cell">Your API key</td><td role="cell" data-k="Ask and plan" class="yes">Yes</td><td role="cell" data-k="Change files">No</td><td role="cell" data-k="Review code" class="yes">Yes</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Anthropic API</th><td role="cell">Your API key</td><td role="cell" data-k="Ask and plan" class="yes">Yes</td><td role="cell" data-k="Change files">No</td><td role="cell" data-k="Review code" class="yes">Yes</td></tr>
+    </tbody>
+  </table>
+  <p class="models__pay">You use your own sign-in or key, and you pay that provider. There is no Argus account. You can change the model in the middle of a conversation: the next one is told what was said.</p>
+</section>
+
+<section class="data" id="data">
+  <h2>What is stored on your Mac, and what leaves it.</h2>
+  <div class="ledger">
+    <div>
+      <h3>Stored on your Mac</h3>
+      <ul>
+        <li><b>The code graph and the memory.</b> In <code>~/.argus</code>.</li>
+        <li><b>Your issues, conversations, reviews and typed requests.</b> In <code>~/.argus</code> too.</li>
+        <li><b>Your API keys.</b> In a file only your user account can read. It is not encrypted. A key goes only to the provider it belongs to.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Leaves</h3>
+      <ul>
+        <li><b>What a model needs for its work:</b> your request or issue, the conversation, code, and facts from the memory. To the provider you chose.</li>
+        <li><b>A review, when you press Post.</b> To GitHub. You see the exact text first.</li>
+        <li><b>Questions about your pull requests.</b> To GitHub, through its command-line tool if you have it, when you open Code review.</li>
+        <li><b>A question about new versions, every 6 hours.</b> To GitHub. 0.1.0 has no switch for it.</li>
+        <li><b>One download during setup.</b> A search extension of about 1&nbsp;MB, from ladybugdb.com.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="data__line">The engine listens on 127.0.0.1 only. No telemetry, no analytics, no Argus account. Codex, Claude Code and the providers have their own rules.</p>
+</section>
+
+<section class="install" id="install" tabindex="-1">
+  <div class="grid">
+    <div class="install__say">
+      <h2 class="say">One file. {{ a.size | replace: ' ', '&nbsp;' }}.</h2>
+      <p>The app and its engine are inside. You need no Homebrew and no Rust.</p>
+    </div>
+    <div class="install__get">
+      <a class="btn" href="{{ a.dmg_url }}" data-download>Download for Mac</a>
+      <dl>
+        <div><dt>File</dt><dd>{{ a.file }}, hosted on GitHub</dd></div>
+        <div><dt>Needs</dt><dd>Apple silicon, macOS&nbsp;13.3 or later</dd></div>
+        <div><dt>Notarized</dt><dd>No. macOS asks you to allow it once</dd></div>
+        <div><dt>SHA-256</dt><dd><code class="sum">{{ a.sha256 | slice: 0, 32 }}<wbr>{{ a.sha256 | slice: 32, 32 }}</code></dd></div>
+      </dl>
+      <p><a href="{{ a.release_url }}">Release notes</a></p>
+    </div>
+  </div>
+
+  <div class="grid install__how">
+    <div class="steps">
+      <h3 class="sr">Install Argus</h3>
+      <ol>
+        <li><b>Move it.</b> Open the downloaded file, drag Argus to Applications, then eject it.</li>
+        <li><b>Allow it once.</b> Open Argus. macOS stops it, because Apple has not notarized it. Choose Done. Go to System&nbsp;Settings &gt;&nbsp;Privacy&nbsp;&amp;&nbsp;Security, find the message about Argus and choose Open Anyway. On macOS&nbsp;14 and earlier, Control-click Argus and choose Open.</li>
+        <li><b>Install the engine.</b> “Set up Argus” opens by itself. Nothing is installed before you press Install. The engine starts now and at every login. You can turn that off in Settings&nbsp;&gt;&nbsp;Proxy.</li>
+        <li><b>Connect Codex, if you use it.</b> You see the lines Argus writes first, and it keeps a backup of your Codex settings.</li>
+        <li><b>Choose your AI.</b> Press Open Settings and open a row: Codex, Claude or an API. An API needs your key first. Press Add a model, choose one, and press Make default.</li>
+        <li><b>Write one sentence.</b> Press <kbd>⌘4</kbd> for the board, choose a project and press +. If your project is not in the list, add its folder under Overview&nbsp;&gt;&nbsp;Folders.</li>
+      </ol>
+    </div>
+    <figure class="setup">{% include argus/shot.html name="setup" late=true w="1520" h="1080" alt="Set up Argus, a page with three steps: install the engine, connect Codex, connect your AI." %}</figure>
+  </div>
+
+  <div class="grid install__more">
+    <div class="need">
+      <h3>What you need</h3>
+      <ul>
+        <li>A Mac with Apple silicon and macOS&nbsp;13.3 or later</li>
+        <li>To change files: Codex or Claude, signed in, and a git repository with at least one commit</li>
+        <li>To review code: an OpenAI or Anthropic API key</li>
+        <li>To review pull requests: also the GitHub command-line tool, signed in</li>
+      </ul>
+    </div>
+    <div class="ask">
+      <h3>Questions</h3>
+      <div class="ask__in">
+        <div><h4>What does it cost?</h4><p>Nothing. Argus is open source under the MIT license. You pay OpenAI or Anthropic for the models you use.</p></div>
+        <div><h4>Does it save tokens?</h4><p>We do not claim that. Once Codex is connected, Argus shows for each session the input, cached input, output and reasoning tokens that the provider counted. The app also shows a number called Tokens saved. It is Argus’s own count of tool output it left out of Codex requests, minus the context it added. It is not a measured saving.</p></div>
+        <div><h4>Can it change my code on its own?</h4><p>No. Each run starts when you press a button, and the work happens in a separate folder.</p></div>
+        <div><h4>Do I need Codex?</h4><p>No. The board also works with Claude and with both APIs. Only changing files needs Codex or Claude.</p></div>
+        <div><h4>What happens if I stop Argus?</h4><p>Closing or quitting the app leaves the engine running. If you stop the engine while Codex is connected, Codex cannot reach its model. Start the engine again, or disconnect Codex.</p></div>
+        <div><h4>Does it run on Intel Macs, Windows or Linux?</h4><p>No. This download is only for Macs with Apple silicon.</p></div>
+        <div><h4>How do I update it?</h4><p>Argus tells you when there is a new version. Download the new version, quit Argus and drag the new app over the old one. Open it. macOS may ask you to allow it again, as in step&nbsp;2. Press Update if Argus asks.</p></div>
+        <div><h4>How new is it?</h4><p>Very. 0.1.0 is the first version with the Mac app. So far the board was used with a real Codex. Claude and the two APIs were not yet tested with real accounts, only with test programs that answer in their place. Look at every change before you commit it.</p></div>
+        <div class="remove"><h4>How do I remove it?</h4><p>Run these four lines in Terminal, quit Argus and move it to the Trash.</p>
+<div class="cmd"><pre tabindex="0" role="group" aria-label="Commands to remove Argus"><code>~/.local/bin/argus codex disconnect
+~/.local/bin/argus daemon uninstall
+~/.local/bin/argus daemon stop
+rm ~/.local/bin/argus ~/.local/bin/lge</code></pre><button class="copy" type="button" hidden>Copy</button></div>
+        <p>Your data stays in <code>~/.argus</code>. Look into its <code>worktrees</code> folder before you delete it: work you have not committed is there.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="start" id="start">
+  <figure class="shot shot--7 shot--lens"><div class="shot__in"><div class="win">{% include argus/shot.html name="done" w="2360" h="1520" alt="The same board as at the start. The issue Never charge a customer twice is now in the Done column." %}</div></div>{% include argus/lash.html %}</figure>
+  <div class="grid">
+    <div class="start__say">
+      <h2 class="say">Now write yours.</h2>
+      <p class="cta"><a class="btn" href="{{ a.dmg_url }}" data-download>Download for Mac</a></p>
+      <p class="small">Apple silicon, macOS&nbsp;13.3 or later.</p>
+    </div>
+    <p class="start__story">Argus is named after a watchman in an old Greek story. He had a hundred eyes, and they never all slept at the same time.</p>
+  </div>
+</section>
