@@ -12,12 +12,12 @@ lang: en
 
 # The Argus download. Change these lines when a new version is out.
 argus:
-  version: 0.2.0
-  file: Argus-0.2.0-arm64.dmg
-  size: 36 MB
-  sha256: 41a31dbd4623fd78a629658816f231c5a3c8efa565932457250586de0268e6a7
-  dmg_url: https://github.com/f8fvwgzc/argus/releases/download/v0.2.0/Argus-0.2.0-arm64.dmg
-  release_url: https://github.com/f8fvwgzc/argus/releases/tag/v0.2.0
+  version: 0.3.0
+  file: Argus-0.3.0-arm64.dmg
+  size: 37 MB
+  sha256: d65df1f6b20ffe64abad1591e2b98c9ac777eeb5d91de6f3a8d7547180c40899
+  dmg_url: https://github.com/f8fvwgzc/argus/releases/download/v0.3.0/Argus-0.3.0-arm64.dmg
+  release_url: https://github.com/f8fvwgzc/argus/releases/tag/v0.3.0
   repo_url: https://github.com/f8fvwgzc/argus
 
 # Links in the top-right corner of every page.
