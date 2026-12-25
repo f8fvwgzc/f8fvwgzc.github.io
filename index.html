@@ -1,7 +1,7 @@
 ---
 layout: product
 title: "Argus: a Mac app for your coding agents"
-description: Argus puts Codex and Claude to work on your issues, each in its own git worktree. You decide what to commit. For Apple silicon, macOS 13.3 or later.
+description: Argus is a Mac app. Chat with Codex about a change, or hand over an issue to Codex or Claude. You decide what to commit. For Apple silicon, macOS 13.3 or later.
 image:
   path: /assets/argus/share.png
   width: 1200
@@ -12,7 +12,7 @@ image:
 <section class="open grid" id="top">
   <h1>Let your agents work.<br>Keep one eye open.</h1>
   <div class="open__side">
-    <p class="lead">Argus is a Mac app that puts Codex and Claude to work on your issues. You decide what to commit.</p>
+    <p class="lead">Argus is a Mac app: chat with Codex about a change, or hand over an issue to Codex or Claude. You decide what to commit.</p>
     <p class="cta">
       <a class="btn" href="{{ a.dmg_url }}" data-download>Download for Mac</a>
       <button class="btn btn--quiet play" type="button">Play the film, 40&nbsp;s</button>
@@ -40,7 +40,7 @@ image:
       </li>
       <li class="beat" id="check">
         <figure class="shot shot--4"><div class="shot__in"><div class="win">{% include argus/shot.html name="check" w="2360" h="1520" alt="The changed files of the worktree and the changed lines of client.py. A payment that timed out is now sent again." %}</div></div></figure>
-        <div class="words grid"><h3>Then it waits for you.</h3><p>Look at every changed file, line by line. Argus never commits, merges or pushes. That stays your decision.</p></div>
+        <div class="words grid"><h3>Then it waits for you.</h3><p>Look at every changed file, line by line. Argus commits and pushes only when you click, and it never merges.</p></div>
       </li>
       <li class="beat" id="review">
         <figure class="shot shot--5"><div class="shot__in"><div class="win win--s">{% include argus/shot.html name="review-a" class="a" w="1880" h="1240" alt="" %}{% include argus/shot.html name="review-b" class="b" w="1880" h="1240" alt="A code review in Argus with the result Changes needed. The open finding quotes the line that makes a new key for every retry." %}</div></div></figure>
@@ -62,6 +62,19 @@ image:
       <button class="motion" type="button" hidden>Turn motion on</button>
       <span class="small bar__note">The screens are the app itself. The project and the answers are a demo.</span>
     </div>
+  </div>
+</section>
+
+<section class="chat" id="chat">
+  <div class="grid">
+    <div class="chat__text">
+      <h2>Or just talk to Codex.</h2>
+      <p>Choose a project and type what you want. You see its commands and each changed line as it happens, and you can send a message into work under way or stop it.</p>
+      <p>Codex asks before it does what you did not allow, and waits for your answer.</p>
+      <p>The Codex command-line tool does the work, with your own sign-in. So a chat goes on in a terminal, and one from the terminal goes on here.</p>
+      <p class="small">New in 0.5.0. The screen is the app itself. The project and the answers are a demo.</p>
+    </div>
+    <figure class="chat__shot" tabindex="0" role="group" aria-label="Picture of a chat"><div class="chat__in">{% include argus/shot.html name="chat" late=true w="2360" h="1520" alt="A chat in Argus with the title Make the due date one function. Codex asks: Make this change? It shows two files with the new lines. The answers are Yes, Yes and for this chat, No and go on without it, and No and stop." %}</div></figure>
   </div>
 </section>
 
@@ -88,8 +101,9 @@ image:
     </div>
     <div>
       <h3>What else happens to a Codex request</h3>
-      <p>Argus takes filler words such as please and thanks out of your request, puts it into a template for its kind of task, and shortens long tool output. Each rule for tool output has a switch, and so has the rewriting of your requests. The template is a file you can edit, and the Prompts page shows both texts. If Argus cannot rewrite a request, it sends your original.</p>
+      <p>Argus takes filler words such as please and thanks out of your request, puts it into a template for its kind of task, and shortens long tool output. Lines that Codex has read already are not sent again: one line says where they stand. Each rule for tool output has a switch, and so has the rewriting of your requests. The template is a file you can edit, and the Prompts page shows both texts. If Argus cannot rewrite a request, it sends your original.</p>
       <p>One more switch, off at first: Argus runs the commands Codex asks for and hands it a short version of what they print, such as one line per commit or only the tests that failed. The whole output stays in a file on your Mac for two days.</p>
+      <p>Long conversations cost more with every step. Argus has Codex summarize one at 150,000 tokens. You can choose another number, or leave it to Codex.</p>
     </div>
   </div>
 </section>
@@ -103,13 +117,13 @@ image:
     <figure class="rules" tabindex="0" role="group" aria-label="Picture of the model rules"><div class="rules__in">{% include argus/shot.html name="rules" late=true w="1640" h="1200" alt="The card Which model does the work in the settings of Argus. A default and two rules, each written as a sentence with menus." %}</div></figure>
   </div>
   <table role="table">
-    <caption class="sr">What each connection can do in Argus 0.1.0</caption>
-    <thead role="rowgroup"><tr role="row"><td role="cell"><span class="sr">Connection</span></td><th role="columnheader" scope="col">You need</th><th role="columnheader" scope="col">Ask and plan</th><th role="columnheader" scope="col">Change files</th><th role="columnheader" scope="col">Review code</th></tr></thead>
+    <caption class="sr">What each connection can do in Argus 0.5.0</caption>
+    <thead role="rowgroup"><tr role="row"><td role="cell"><span class="sr">Connection</span></td><th role="columnheader" scope="col">You need</th><th role="columnheader" scope="col">Chat</th><th role="columnheader" scope="col">Ask and plan</th><th role="columnheader" scope="col">Change files</th><th role="columnheader" scope="col">Review code</th></tr></thead>
     <tbody role="rowgroup">
-      <tr role="row"><th role="rowheader" scope="row">Codex</th><td role="cell">The Codex command-line tool, signed in on this Mac</td><td role="cell" data-k="Ask and plan" class="yes">Yes</td><td role="cell" data-k="Change files" class="yes">Yes</td><td role="cell" data-k="Review code">No</td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Claude</th><td role="cell">The Claude Code command-line tool, signed in on this Mac</td><td role="cell" data-k="Ask and plan" class="yes">Yes</td><td role="cell" data-k="Change files" class="yes">Yes</td><td role="cell" data-k="Review code">No</td></tr>
-      <tr role="row"><th role="rowheader" scope="row">OpenAI API</th><td role="cell">Your API key</td><td role="cell" data-k="Ask and plan" class="yes">Yes</td><td role="cell" data-k="Change files">No</td><td role="cell" data-k="Review code" class="yes">Yes</td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Anthropic API</th><td role="cell">Your API key</td><td role="cell" data-k="Ask and plan" class="yes">Yes</td><td role="cell" data-k="Change files">No</td><td role="cell" data-k="Review code" class="yes">Yes</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Codex</th><td role="cell">The Codex command-line tool, signed in on this Mac</td><td role="cell" data-k="Chat" class="yes">Yes</td><td role="cell" data-k="Ask and plan" class="yes">Yes</td><td role="cell" data-k="Change files" class="yes">Yes</td><td role="cell" data-k="Review code">No</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Claude</th><td role="cell">The Claude Code command-line tool, signed in on this Mac</td><td role="cell" data-k="Chat">No</td><td role="cell" data-k="Ask and plan" class="yes">Yes</td><td role="cell" data-k="Change files" class="yes">Yes</td><td role="cell" data-k="Review code">No</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">OpenAI API</th><td role="cell">Your API key</td><td role="cell" data-k="Chat">No</td><td role="cell" data-k="Ask and plan" class="yes">Yes</td><td role="cell" data-k="Change files">No</td><td role="cell" data-k="Review code" class="yes">Yes</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Anthropic API</th><td role="cell">Your API key</td><td role="cell" data-k="Chat">No</td><td role="cell" data-k="Ask and plan" class="yes">Yes</td><td role="cell" data-k="Change files">No</td><td role="cell" data-k="Review code" class="yes">Yes</td></tr>
     </tbody>
   </table>
   <p class="models__pay">You use your own sign-in or key, and you pay that provider. There is no Argus account. You can change the model in the middle of a conversation: the next one is told what was said.</p>
@@ -122,7 +136,8 @@ image:
       <h3>Stored on your Mac</h3>
       <ul>
         <li><b>The code graph and the memory.</b> In <code>~/.argus</code>.</li>
-        <li><b>Your issues, conversations, reviews and typed requests.</b> In <code>~/.argus</code> too.</li>
+        <li><b>Your issues with their conversations, your reviews and typed requests.</b> In <code>~/.argus</code> too.</li>
+        <li><b>Your chats with Codex.</b> Codex keeps them in <code>~/.codex</code>. Pictures you paste are in <code>~/Library/Caches/io.github.f8fvwgzc.argus</code>.</li>
         <li><b>Your API keys.</b> In a file only your user account can read. It is not encrypted. A key goes only to the provider it belongs to.</li>
       </ul>
     </div>
@@ -131,8 +146,9 @@ image:
       <ul>
         <li><b>What a model needs for its work:</b> your request or issue, the conversation, code, and facts from the memory. To the provider you chose.</li>
         <li><b>A review, when you press Post.</b> To GitHub. You see the exact text first.</li>
-        <li><b>Questions about your pull requests.</b> To GitHub, through its command-line tool if you have it, when you open Code review.</li>
-        <li><b>A question about new versions, every 6 hours.</b> To GitHub. 0.1.0 has no switch for it.</li>
+        <li><b>Commits you push, and the title and text of a pull request,</b> when you click. To your remote and GitHub.</li>
+        <li><b>Questions about your pull requests.</b> To GitHub, through its command-line tool if you have it, when you open Code review or a project’s Review page.</li>
+        <li><b>A question about new versions, every 6 hours.</b> To GitHub. There is no switch for it.</li>
         <li><b>One download during setup.</b> A search extension of about 1&nbsp;MB, from ladybugdb.com.</li>
       </ul>
     </div>
@@ -167,7 +183,7 @@ image:
         <li><b>Install the engine.</b> “Set up Argus” opens by itself. Nothing is installed before you press Install. The engine starts now and at every login. You can turn that off in Settings&nbsp;&gt;&nbsp;Proxy.</li>
         <li><b>Connect Codex, if you use it.</b> You see the lines Argus writes first, and it keeps a backup of your Codex settings.</li>
         <li><b>Choose your AI.</b> Press Open Settings and open a row: Codex, Claude or an API. An API needs your key first. Press Add a model, choose one, and press Make default.</li>
-        <li><b>Write one sentence.</b> Press <kbd>⌘4</kbd> for the board, choose a project and press +. If your project is not in the list, add its folder under Overview&nbsp;&gt;&nbsp;Folders.</li>
+        <li><b>Write one sentence.</b> Press <kbd>⌘5</kbd> for the board, choose a project and press +. If your project is not in the list, add its folder under Overview&nbsp;&gt;&nbsp;Folders.</li>
       </ol>
     </div>
     <figure class="setup">{% include argus/shot.html name="setup" late=true w="1520" h="1080" alt="Set up Argus, a page with three steps: install the engine, connect Codex, connect your AI." %}</figure>
@@ -188,18 +204,18 @@ image:
       <div class="ask__in">
         <div><h4>What does it cost?</h4><p>Nothing. Argus is open source under the MIT license. You pay OpenAI or Anthropic for the models you use.</p></div>
         <div><h4>Does it save tokens?</h4><p>We do not claim that. Once Codex is connected, Argus shows for each session the input, cached input, output and reasoning tokens that the provider counted. The app also shows a number called Tokens saved. It is Argus’s own count of tool output it left out of Codex requests, minus the context it added. It is not a measured saving.</p></div>
-        <div><h4>Can it change my code on its own?</h4><p>No. Each run starts when you press a button, and the work happens in a separate folder.</p></div>
-        <div><h4>Do I need Codex?</h4><p>No. The board also works with Claude and with both APIs. Only changing files needs Codex or Claude.</p></div>
+        <div><h4>Can it change my code on its own?</h4><p>No. Nothing starts without you. An issue is worked on in a separate folder. A chat works in the project’s folder or in one of its own, as you choose, and asks before it does more than you allowed.</p></div>
+        <div><h4>Do I need Codex?</h4><p>For the chats, yes: its command-line tool, not its desktop app. The board also works with Claude and with both APIs. There, only changing files needs Codex or Claude.</p></div>
         <div><h4>What happens if I stop Argus?</h4><p>Closing or quitting the app leaves the engine running. If you stop the engine while Codex is connected, Codex cannot reach its model. Start the engine again, or disconnect Codex.</p></div>
         <div><h4>Does it run on Intel Macs, Windows or Linux?</h4><p>No. This download is only for Macs with Apple silicon.</p></div>
         <div><h4>How do I update it?</h4><p>Argus tells you when there is a new version. Download the new version, quit Argus and drag the new app over the old one. Open it. macOS may ask you to allow it again, as in step&nbsp;2. Press Update if Argus asks.</p></div>
-        <div><h4>How new is it?</h4><p>Very. 0.1.0 is the first version with the Mac app. So far the board was used with a real Codex. Claude and the two APIs were not yet tested with real accounts, only with test programs that answer in their place. Look at every change before you commit it.</p></div>
+        <div><h4>How new is it?</h4><p>Very. The Mac app is from December 2026, and the chats are new in 0.5.0. They were tested with the real Codex tool and a program that answers in the model’s place. The board was used with a real Codex. Claude and the two APIs were not yet tested with real accounts. Look at every change before you commit it.</p></div>
         <div class="remove"><h4>How do I remove it?</h4><p>Run these four lines in Terminal, quit Argus and move it to the Trash.</p>
 <div class="cmd"><pre tabindex="0" role="group" aria-label="Commands to remove Argus"><code>~/.local/bin/argus codex disconnect
 ~/.local/bin/argus daemon uninstall
 ~/.local/bin/argus daemon stop
 rm ~/.local/bin/argus ~/.local/bin/lge</code></pre><button class="copy" type="button" hidden>Copy</button></div>
-        <p>Your data stays in <code>~/.argus</code>. Look into its <code>worktrees</code> folder before you delete it: work you have not committed is there.</p></div>
+        <p>Your data stays in <code>~/.argus</code>, and your chats stay with Codex in <code>~/.codex</code>. Look into the <code>worktrees</code> folder in <code>~/.argus</code> before you delete it: work you have not committed is there.</p></div>
       </div>
     </div>
   </div>

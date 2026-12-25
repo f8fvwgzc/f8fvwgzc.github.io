@@ -194,6 +194,15 @@ h1{grid-column:1/8}
 .three p{max-width:60ch}
 .three p+p{margin-top:12px}
 
+/* 5b. Chat */
+.chat{padding:160px var(--m) 0}
+.chat .grid{align-items:center}
+.chat__text{grid-column:1/5}
+.chat__text p{margin-top:16px}
+.chat__shot{grid-column:5/13;border-radius:12px;box-shadow:0 0 0 1px var(--line),var(--shadow)}
+.chat__in{aspect-ratio:1180/760;overflow:hidden;border-radius:12px}
+.chat__in img{width:100%;height:100%}
+
 /* 6. Models */
 .models{padding:160px var(--m) 120px}
 .models .grid{align-items:center}
@@ -206,7 +215,7 @@ table{width:100%;margin-top:64px;border-collapse:collapse;text-align:left}
 th,td{height:64px;padding:10px 24px 10px 0;border-top:1px solid var(--line);font-weight:400;vertical-align:middle}
 thead th,thead td{height:44px;border-top:0;font-size:13px;color:var(--dim)}
 tbody th{width:17%;font-weight:600}
-td:nth-child(n+3){width:14%;color:var(--dim)}
+td:nth-child(n+3){width:12%;color:var(--dim)}
 td.yes{color:var(--ink);font-weight:500}
 .models__pay{max-width:66ch;margin-top:24px}
 
@@ -282,15 +291,15 @@ dt{color:var(--dim)}
   .words>p,.words>div{grid-column:6/13}
   .has-film .film{--under:244px}
   .bar button{margin-right:20px}
-  .request,.models,.install{padding-top:120px}
+  .request,.models,.install,.chat{padding-top:120px}
   .head p{grid-column:1/11;margin-top:20px}
   .add__text,.add__note{grid-column:1/-1}
   .add__note{margin:12px 0 0 20px}
   .three{grid-template-columns:1fr 1fr}
   .three div:last-child{grid-column:1/-1}
   .models{padding-bottom:96px}
-  .models__text{grid-column:1/-1}
-  .rules{grid-column:1/-1;margin-top:32px}
+  .models__text,.chat__text{grid-column:1/-1}
+  .rules,.chat__shot{grid-column:1/-1;margin-top:32px}
   table{font-size:15px}
   .data{padding-block:96px}
   .install__get{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:0 48px;margin-top:28px}
@@ -344,7 +353,7 @@ dt{color:var(--dim)}
   .beat .shot--5{--w:calc(100cqw*940/456);aspect-ratio:456/186}.shot--5 .win{--x:10%;--y:24.7%}
   .beat .shot--6{--w:calc(100cqw*940/592);aspect-ratio:592/340}.shot--6 .win{--x:36.1%;--y:19.75%}
   .shot--7{aspect-ratio:390/211}
-  .request,.models,.install{padding-top:96px}
+  .request,.models,.install,.chat{padding-top:96px}
   .head,.start .grid,.install__more{display:block}
   .typed{display:block;margin-top:32px;padding:14px 0}
   .typed span{display:block;margin-bottom:6px;font-size:20px}
@@ -353,7 +362,8 @@ dt{color:var(--dim)}
   .add__note{margin-left:14px}
   .three{display:block;margin-top:56px;padding-top:0;border-top:0}
   .three>div{padding:20px 0;border-top:1px solid var(--line-strong)}
-  .rules{overflow-x:auto;margin-right:calc(var(--m)*-1);border-radius:12px 0 0 12px}
+  .rules,.chat__shot{overflow-x:auto;margin-right:calc(var(--m)*-1);border-radius:12px 0 0 12px}
+  .chat__in{width:900px;border-radius:0}
   .rules__in{width:520px;border-radius:0}
   table,tbody,tbody tr,tbody th,tbody td{display:block;width:auto;height:auto}
   table{margin-top:40px;font-size:16px}
