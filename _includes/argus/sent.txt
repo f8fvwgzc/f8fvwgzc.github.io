@@ -1,0 +1,101 @@
+## Request
+Hold a returned book for the next reader
+
+## Output format
+- The direct answer or result first.
+- Then the key details, as a short list.
+
+## Principles
+- If the request can be read more than one way, take the most reasonable reading and say which.
+- No filler.
+
+&lt;argus_context&gt;
+Code-graph context for the request above, added by the local graph engine, not written by the user. It was worked out from the source: use its conclusions instead of re-deriving them, start from these locations instead of searching, and read only the line ranges you need.
+
+# Context for the message above
+5 file(s), 4 service(s), 1 test(s) reach the starting points.
+
+## In short
+- The change starts at loans_api.events.publish_book_returned (loans_api/events.py:7), loans_api.routes.return_loan (loans_api/routes.py:20), mailer.src.consumer.handleBookReturned (mailer/src/consumer.ts:9) and 1 more.
+- Changing it affects 2 symbol(s); directly: mailer.src.consumer.start.
+- Covered by 1 test(s): loans_api.tests.test_routes.test_return_loan.
+- It reaches endpoint POST /loans/return, queue book.returned.
+- 1 link(s) below are not verified; check them in the source before relying on them.
+Edges without a mark were resolved from the source and need no re-checking; only those marked inferred or unresolved do.
+
+## Start here
+loans_api/events.py:7-17  function loans_api.events.publish_book_returned  def publish_book_returned(book_id)
+```
+def publish_book_returned(book_id):
+    """Tell the other services that a book is back."""
+    connection = pika.BlockingConnection(pika.ConnectionParameters("rabbitmq"))
+    channel = connection.channel()
+    channel.queue_declare(queue="book.returned", durable=True)
+    channel.basic_publish(
+        exchange="",
+        routing_key="book.returned",
+        body=json.dumps({"book_id": book_id}),
+    )
+    connection.close()
+```
+loans_api/routes.py:20-27  function loans_api.routes.return_loan  def return_loan(payload: dict)
+```
+@router.post("/return")
+def return_loan(payload: dict):
+    """Take a book back."""
+    loan = find_loan(payload["book_id"])
+    late = days_late(loan)
+    save_return(loan.id, late, payload.get("note"))
+    publish_book_returned(loan.book_id)
+    return {"days_late": late}
+```
+mailer/src/consumer.ts:9-14  function mailer.src.consumer.handleBookReturned  async function handleBookReturned(message: ConsumeMessage | null): Promise&lt;void&gt;
+```
+/** Tell the next reader that a book is back. */
+export async function handleBookReturned(message: ConsumeMessage | null): Promise&lt;void&gt; {
+  if (!message) return;
+  const event = JSON.parse(message.content.toString());
+  const reader = await nextReader(event.book_id);
+  if (reader) await sendEmail(reader.email, "Your book is here", pickupText(reader.name));
+}
+```
+db/migrations/001_books_and_readers.sql:16-21  section db.migrations.001_books_and_readers.001_books_and_readers.sql.table readers
+```
+CREATE TABLE readers (
+    id          BIGSERIAL PRIMARY KEY,
+    email       TEXT NOT NULL UNIQUE,
+    name        TEXT NOT NULL,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+```
+
+## Uses (what the starting points call or depend on)
+loans_api/rules.py:9-11  function loans_api.rules.days_late  def days_late(loan)  -- How many days after its last day a book comes back.
+loans_api/store.py:13-20  function loans_api.store.find_loan  def find_loan(book_id)  -- Load the open loan of a book.
+loans_api/store.py:32-38  function loans_api.store.save_return  def save_return(loan_id, late, note=None)  -- Write down that a book came back.
+mailer/src/mail.ts:7-9  function mailer.src.mail.sendEmail  async function sendEmail(to: string, subject: string, text: string): Promise&lt;void&gt;  -- Send one email to a reader.
+mailer/src/pickupMail.ts:4-6  function mailer.src.pickupMail.pickupText  function pickupText(name: string): string  -- What the next reader reads.
+mailer/src/waiting.ts:7-13  function mailer.src.waiting.nextReader  async function nextReader(bookId: number)  -- The reader who asked for a book first and was not told yet.
+
+## Used by (affected if the starting points change)
+hop 1  mailer/src/consumer.ts:17-20  function mailer.src.consumer.start  async function start(channel: Channel): Promise&lt;void&gt;  -- Listen to the events of the loans on an open channel.  at mailer/src/consumer.ts:19
+hop 2  website/src/loansClient.ts:11-14  function website.src.loansClient.returnLoan  async function returnLoan(bookId: number, note?: string)  -- Bring a book back. [inferred 0.60]
+
+## Tests to run
+loans_api/tests/test_routes.py:5-8  function loans_api.tests.test_routes.test_return_loan
+
+## APIs, tables and queues
+affects endpoint POST /loans/return
+affects queue book.returned
+uses queue book.returned
+
+## Check before relying on these (not verified by the graph)
+website.src.loansClient.returnLoan -&gt; /loans/return  CALLS_API inferred 0.60  at website/src/loansClient.ts:12
+commit 3ebfa9760e2d
+
+## From project memory (decisions, conventions, recent commits)
+- [experience] Commit 71115f5 on 2026-12-09: Take a book back (changed db/migrations/003_returns.sql, loans_api/app.py, loans_api/events.py, loans_api/routes.py, loans_api/store.py, loans_api/tests/test_routes.py, website/src/bookPage.ts, website/src/loansClient.ts) (commit:71115f546be1; 2026-12-09)
+- [experience] Commit e1cd727 on 2026-11-30: Libraries, books and readers (changed README.md, db/migrations/001_books_and_readers.sql, website/package.json, website/src/books.ts, website/src/days.ts) (commit:e1cd7274d4e9; 2026-11-30)
+- [experience] Commit ad3256f on 2026-12-11: Write to the next reader when a book is back (changed db/migrations/004_reservations.sql, mailer/package.json, mailer/src/consumer.ts, mailer/src/mail.ts, mailer/src/pickupMail.ts, mailer/src/waiting.ts) (commit:ad3256f9489c; 2026-12-11)
+- [decision] A returned book goes back to its own library, unless a reader waits for it. (returns.library; 2026-12-25)
+&lt;/argus_context&gt;

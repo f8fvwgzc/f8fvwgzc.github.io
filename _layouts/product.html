@@ -9,14 +9,11 @@
   <title>{{ page.title | escape }}</title>
   {% seo title=false %}
   {% feed_meta %}
-  <script>(function(r,w){try{if(localStorage.getItem('argus-motion')==='on')r.dataset.motion='on'}catch(e){}if(w.matchMedia('(min-width:900px) and (min-height:620px)').matches)r.classList.add('has-film')})(document.documentElement,window)</script>
   <link rel="icon" href="{{ '/assets/argus/icon-32.png' | relative_url }}" type="image/png" sizes="32x32">
   <link rel="icon" href="{{ '/assets/argus/icon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ '/assets/argus/icon-180.png' | relative_url }}">
-  <link rel="preload" as="image" type="image/webp" href="{{ '/assets/argus/shots/start-light.webp' | relative_url }}" media="(prefers-color-scheme: light)">
-  <link rel="preload" as="image" type="image/webp" href="{{ '/assets/argus/shots/start-dark.webp' | relative_url }}" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="{{ '/assets/argus/argus.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  <script defer src="{{ '/assets/argus/argus.js' | relative_url }}?v={{ site.time | date: '%s' }}" onerror="document.documentElement.classList.remove('has-film')"></script>
+  <script defer src="{{ '/assets/argus/argus.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -29,6 +26,15 @@
       <a href="{{ '/about/' | relative_url }}">About</a>
     </nav>
   </header>
+  <nav class="toc" aria-label="On this page">
+    <a href="#harness">Harness</a>
+    <a href="#graph">Code graph</a>
+    <a href="#ontology">Ontology</a>
+    <a href="#tokens">Tokens</a>
+    <a href="#app">App</a>
+    <a href="#features">All features</a>
+    <a href="#install">Install</a>
+  </nav>
 
   <main id="main">
 {{ content }}

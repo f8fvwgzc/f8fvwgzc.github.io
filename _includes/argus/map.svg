@@ -1,0 +1,120 @@
+<svg class="map__svg" viewBox="0 0 1240 492" role="img" aria-labelledby="map-t" aria-describedby="map-d"><title id="map-t">The code graph of a small city library</title>
+<desc id="map-d">Three services stand side by side: website, loans_api and mailer, with the seven tables of the database below. Lines join functions, web routes, a queue, tables and tests. The places that belong to the chosen line are lit.</desc>
+<g class="svc"><rect x="0.5" y="0.5" width="435" height="390" rx="10"/><text x="16" y="28">website<tspan dx="8">TypeScript</tspan></text></g>
+<g class="svc"><rect x="446.5" y="0.5" width="465" height="390" rx="10"/><text x="462" y="28">loans_api<tspan dx="8">Python</tspan></text></g>
+<g class="svc"><rect x="922.5" y="0.5" width="317" height="390" rx="10"/><text x="938" y="28">mailer<tspan dx="8">TypeScript</tspan></text></g>
+<g class="svc"><rect x="0.5" y="400.5" width="1239" height="91" rx="10"/><text x="16" y="444">db</text><text x="16" y="461"><tspan>7 tables</tspan></text></g>
+<g class="links">
+<path class="l" data-a="renew_loan" data-b="save_due_day" d="M677.3 244.0 C687.1 244.0 687.1 244.0 697.0 244.0"/>
+<path class="l" data-a="renew_loan" data-b="find_loan" d="M677.3 244.0 C687.1 244.0 687.1 172.0 697.0 172.0"/>
+<path class="l" data-a="renew_loan" data-b="next_due_day" d="M677.3 244.0 C687.1 244.0 687.1 280.0 697.0 280.0"/>
+<path class="l guess" data-a="next_due_day" data-b="can_renew" d="M803.0 280.0 C811.0 280.0 801.0 280.0 809.0 280.0"/>
+<path class="l" data-a="next_due_day" data-b="days_late" d="M700 277 C688 268 688 220 700 211"/>
+<path class="l" data-a="next_due_day" data-b="NotRenewed" d="M803.0 280.0 C811.0 280.0 801.0 316.0 809.0 316.0"/>
+<path class="l" data-a="find_loan" data-b="Loan" d="M786.1 172.0 C797.5 172.0 797.5 190.0 809.0 190.0"/>
+<path class="l" data-a="find_loan" data-b="connect" d="M786.1 172.0 C797.5 172.0 797.5 154.0 809.0 154.0"/>
+<path class="l" data-a="save_due_day" data-b="connect" d="M803.0 244.0 C811.0 244.0 801.0 154.0 809.0 154.0"/>
+<path class="l" data-a="test_late_book_is_not_renewed" data-b="next_due_day" d="M693 358 Q699 358 699 350 V292 Q699 284 702 281"/>
+<path class="l" data-a="showBookHandler" data-b="findBook" d="M285.4 84.0 C304.2 84.0 304.2 96.0 323.0 96.0"/>
+<path class="l" data-a="returnBookHandler" data-b="setStatus" d="M299.9 144.0 C311.5 144.0 311.5 132.0 323.0 132.0"/>
+<path class="l" data-a="returnBookHandler" data-b="findBook" d="M299.9 144.0 C311.5 144.0 311.5 96.0 323.0 96.0"/>
+<path class="l" data-a="closestWord" data-b="splitWords" d="M308.5 304.0 C316.5 304.0 315.0 324.0 323.0 324.0"/>
+<path class="l" data-a="closestWord" data-b="distance" d="M308.5 304.0 C316.5 304.0 315.0 290.0 323.0 290.0"/>
+<path class="l" data-a="rankTitles" data-b="score" d="M109.3 304.0 C122.2 304.0 122.2 304.0 135.0 304.0"/>
+<path class="l" data-a="rankTitles" data-b="splitWords" d="M107 306 C118 312 110 330 134 330 H300 C314 330 318 325 327 324"/>
+<path class="l" data-a="score" data-b="closestWord" d="M195.2 304.0 C203.2 304.0 197.0 304.0 205.0 304.0"/>
+<path class="l guess" data-a="renewLoan" data-b="POST /loans/renew" d="M412.1 204.0 C435.5 204.0 435.5 244.0 459.0 244.0"/>
+<path class="l" data-a="POST /books/{}/return" data-b="returnBookHandler" d="M143.1 144.0 C151.1 144.0 145.0 144.0 153.0 144.0"/>
+<path class="l" data-a="GET /books/{}" data-b="showBookHandler" d="M96.7 84.0 C124.8 84.0 124.8 84.0 153.0 84.0"/>
+<path class="l" data-a="POST /loans/renew" data-b="renew_loan" d="M562.6 244.0 C571.8 244.0 571.8 244.0 581.0 244.0"/>
+<path class="l" data-a="findBook" data-b="books" d="M405 96 H414 Q422 96 422 104 V433"/>
+<path class="l" data-a="find_loan" data-b="loans" d="M786 172 H800 Q808 172 808 180 V433"/>
+<path class="l" data-a="nextReader" data-b="reservations" d="M1130 237 V433"/>
+<path class="l" data-a="setStatus" data-b="books" d="M412 132 H422 Q430 132 430 140 V433"/>
+<path class="l" data-a="save_due_day" data-b="loans" d="M803 244 H803 Q808 244 808 252 V433"/>
+<path class="l" data-a="opening_hours" data-b="libraries" d="M222 446 H262"/>
+<path class="l" data-a="books" data-b="libraries" d="M402 446 H340"/>
+<path class="l" data-a="returns" data-b="loans" d="M880 446 H833"/>
+<path class="l" data-a="loans" data-b="books" d="M782 446 H453"/>
+<path class="l" data-a="loans" data-b="readers" d="M808 459 V465 Q808 472 816 472 H1192 Q1200 472 1200 465 V459"/>
+<path class="l" data-a="reservations" data-b="books" d="M428 459 V473 Q428 480 436 480 H1085 Q1093 480 1093 473 V459"/>
+<path class="l" data-a="reservations" data-b="readers" d="M1142 446 H1168"/>
+<path class="l" data-a="test_late_book_is_not_renewed" data-b="NotRenewed" d="M692.7 358.0 C750.8 358.0 750.8 316.0 809.0 316.0"/>
+<path class="l s1b" data-a="return_loan" data-b="days_late" d="M684.5 154.0 C692.5 154.0 689.0 208.0 697.0 208.0"/>
+<path class="l s1b" data-a="return_loan" data-b="find_loan" d="M684.5 154.0 C692.5 154.0 689.0 172.0 697.0 172.0"/>
+<path class="l s2b" data-a="save_return" data-b="connect" d="M800.5 136.0 C808.5 136.0 801.0 154.0 809.0 154.0"/>
+<path class="l s1b" data-a="handleBookReturned" data-b="pickupText" d="M1072 107 C1072 180 1080 192 1093 192"/>
+<path class="l s1b" data-a="handleBookReturned" data-b="nextReader" d="M1072 107 C1072 216 1080 228 1093 228"/>
+<path class="l s4b" data-a="showBookHandler" data-b="formatDay" d="M285.4 84.0 C304.2 84.0 304.2 60.0 323.0 60.0"/>
+<path class="l s4b" data-a="returnBookHandler" data-b="formatDay" d="M299.9 144.0 C311.5 144.0 311.5 60.0 323.0 60.0"/>
+<path class="l s3a" data-a="returnBookHandler" data-b="returnLoan" d="M299.9 144.0 C311.5 144.0 311.5 168.0 323.0 168.0"/>
+<path class="l s4b" data-a="slipLines" data-b="dayText" d="M242.1 252.0 C282.5 252.0 282.5 252.0 323.0 252.0"/>
+<path class="l s1b" data-a="nextReader" data-b="readers" d="M1187 228 H1192 Q1200 228 1200 236 V433"/>
+<path class="l s2a" data-a="save_return" data-b="returns" d="M801 136 H897 Q905 136 905 144 V433"/>
+<path class="l s1b" data-a="start" data-b="handleBookReturned" d="M1094 56 C1074 56 1072 68 1072 93"/>
+<path class="l s1b s2b" data-a="return_loan" data-b="save_return" d="M684.5 154.0 C692.5 154.0 689.0 136.0 697.0 136.0"/>
+<path class="l s1a s3a" data-a="return_loan" data-b="publish_book_returned" d="M684.5 154.0 C692.5 154.0 689.0 100.0 697.0 100.0"/>
+<path class="l s1b s2b" data-a="test_return_loan" data-b="return_loan" d="M576 312 V166 Q576 154 585 154"/>
+<path class="l s1b s3a" data-a="handleBookReturned" data-b="sendEmail" d="M1072 107 C1072 144 1080 156 1093 156"/>
+<path class="l guess s1b s3a" data-a="returnLoan" data-b="POST /loans/return" d="M419.3 168.0 C439.1 168.0 439.1 154.0 459.0 154.0"/>
+<path class="l s1b s3a" data-a="publish_book_returned" data-b="book.returned" d="M872.8 100.0 C902.9 100.0 902.9 100.0 933.0 100.0"/>
+<path class="l s1b s3a" data-a="book.returned" data-b="handleBookReturned" d="M1047.2 100.0 C1055.2 100.0 1055.0 100.0 1063.0 100.0"/>
+<path class="l s1b s2b s3a" data-a="POST /loans/return" data-b="return_loan" d="M569.2 154.0 C577.2 154.0 573.0 154.0 581.0 154.0"/>
+<path class="same s4a" d="M326 252 C310 252 310 60 326 60"/>
+</g><g class="things">
+<g data-n="GET /books/{}" class="t door"><rect x="14.5" y="66.5" width="78" height="36" rx="6"/><text class="m" x="23" y="81">GET</text><text class="p" x="23" y="95">/books/{}</text></g>
+<g data-n="POST /books/{}/return" class="t door"><rect x="14.5" y="126.5" width="124" height="36" rx="6"/><text class="m" x="23" y="141">POST</text><text class="p" x="23" y="155">/books/{}/return</text></g>
+<g data-n="showBookHandler" class="t fn s4b"><circle class="dot" cx="162" cy="84" r="3.5"/><text x="172" y="88">showBookHandler</text></g>
+<g data-n="returnBookHandler" class="t fn s3a s4b"><circle class="dot" cx="162" cy="144" r="3.5"/><text x="172" y="148">returnBookHandler</text></g>
+<g data-n="formatDay" class="t fn s4a"><circle class="dot" cx="332" cy="60" r="3.5"/><text x="342" y="64">formatDay</text></g>
+<g data-n="findBook" class="t fn"><circle class="dot" cx="332" cy="96" r="3.5"/><text x="342" y="100">findBook</text></g>
+<g data-n="setStatus" class="t fn"><circle class="dot" cx="332" cy="132" r="3.5"/><text x="342" y="136">setStatus</text></g>
+<g data-n="returnLoan" class="t fn s1b s3a"><circle class="dot" cx="332" cy="168" r="3.5"/><text x="342" y="172">returnLoan</text></g>
+<g data-n="renewLoan" class="t fn"><circle class="dot" cx="332" cy="204" r="3.5"/><text x="342" y="208">renewLoan</text></g>
+<g data-n="slipLines" class="t fn s4b"><circle class="dot" cx="162" cy="252" r="3.5"/><text x="172" y="256">slipLines</text></g>
+<g data-n="dayText" class="t fn s4a"><circle class="dot" cx="332" cy="252" r="3.5"/><text x="342" y="256">dayText</text></g>
+<g data-n="rankTitles" class="t fn"><circle class="dot" cx="22" cy="304" r="3.5"/><text x="32" y="308">rankTitles</text></g>
+<g data-n="score" class="t fn"><circle class="dot" cx="144" cy="304" r="3.5"/><text x="154" y="308">score</text></g>
+<g data-n="closestWord" class="t fn"><circle class="dot" cx="214" cy="304" r="3.5"/><text x="224" y="308">closestWord</text></g>
+<g data-n="distance" class="t fn"><circle class="dot" cx="332" cy="290" r="3.5"/><text x="342" y="294">distance</text></g>
+<g data-n="splitWords" class="t fn"><circle class="dot" cx="332" cy="324" r="3.5"/><text x="342" y="328">splitWords</text></g>
+<g data-n="Book" class="t type"><rect class="dot" x="18.5" y="362.5" width="7" height="7" rx="1.5"/><text x="32" y="370">Book</text></g>
+<g data-n="Title" class="t type"><rect class="dot" x="90.5" y="362.5" width="7" height="7" rx="1.5"/><text x="104" y="370">Title</text></g>
+<g data-n="POST /loans/return" class="t door s1b s2b s3a"><rect x="460.5" y="136.5" width="104" height="36" rx="6"/><text class="m" x="469" y="151">POST</text><text class="p" x="469" y="165">/loans/return</text></g>
+<g data-n="POST /loans/renew" class="t door"><rect x="460.5" y="226.5" width="98" height="36" rx="6"/><text class="m" x="469" y="241">POST</text><text class="p" x="469" y="255">/loans/renew</text></g>
+<g data-n="return_loan" class="t fn s1a s2b s3a"><circle class="dot" cx="590" cy="154" r="3.5"/><text x="600" y="158">return_loan</text></g>
+<g data-n="renew_loan" class="t fn"><circle class="dot" cx="590" cy="244" r="3.5"/><text x="600" y="248">renew_loan</text></g>
+<g data-n="publish_book_returned" class="t fn s1a s3a"><circle class="dot" cx="706" cy="100" r="3.5"/><text x="716" y="104">publish_book_returned</text></g>
+<g data-n="save_return" class="t fn s1b s2a"><circle class="dot" cx="706" cy="136" r="3.5"/><text x="716" y="140">save_return</text></g>
+<g data-n="find_loan" class="t fn s1b"><circle class="dot" cx="706" cy="172" r="3.5"/><text x="716" y="176">find_loan</text></g>
+<g data-n="days_late" class="t fn s1b"><circle class="dot" cx="706" cy="208" r="3.5"/><text x="716" y="212">days_late</text></g>
+<g data-n="save_due_day" class="t fn"><circle class="dot" cx="706" cy="244" r="3.5"/><text x="716" y="248">save_due_day</text></g>
+<g data-n="next_due_day" class="t fn"><circle class="dot" cx="706" cy="280" r="3.5"/><text x="716" y="284">next_due_day</text></g>
+<g data-n="connect" class="t fn s2b"><circle class="dot" cx="818" cy="154" r="3.5"/><text x="828" y="158">connect</text></g>
+<g data-n="Loan" class="t type"><rect class="dot" x="814.5" y="186.5" width="7" height="7" rx="1.5"/><text x="828" y="194">Loan</text></g>
+<g data-n="can_renew" class="t fn"><circle class="dot" cx="818" cy="280" r="3.5"/><text x="828" y="284">can_renew</text></g>
+<g data-n="NotRenewed" class="t type"><rect class="dot" x="814.5" y="312.5" width="7" height="7" rx="1.5"/><text x="828" y="320">NotRenewed</text></g>
+<g data-n="test_return_loan" class="t test s1b s2b"><path class="tick" d="M464 322 l3 3.2 l5.6 -7"/><text x="478" y="326">test_return_loan</text></g>
+<g data-n="test_late_book_is_not_renewed" class="t test"><path class="tick" d="M464 358 l3 3.2 l5.6 -7"/><text x="478" y="362">test_late_book_is_not_renewed</text></g>
+<g data-n="book.returned" class="t queue s1b s3a"><rect x="934.5" y="87.5" width="108" height="26" rx="13"/><text class="p" x="945" y="104">book.returned</text></g>
+<g data-n="handleBookReturned" class="t fn s1a s3a"><circle class="dot" cx="1072" cy="100" r="3.5"/><text x="1082" y="104">handleBookReturned</text></g>
+<g data-n="sendEmail" class="t fn s1b s3a"><circle class="dot" cx="1100" cy="156" r="3.5"/><text x="1110" y="160">sendEmail</text></g>
+<g data-n="pickupText" class="t fn s1b"><circle class="dot" cx="1100" cy="192" r="3.5"/><text x="1110" y="196">pickupText</text></g>
+<g data-n="nextReader" class="t fn s1b"><circle class="dot" cx="1100" cy="228" r="3.5"/><text x="1110" y="232">nextReader</text></g>
+<g data-n="start" class="t fn s1b"><circle class="dot" cx="1100" cy="56" r="3.5"/><text x="1110" y="60">start</text></g>
+<g data-n="opening_hours" class="t table"><rect x="118.5" y="433.5" width="104" height="26" rx="3"/><path d="M118.5 437.5 h104"/><text class="p" x="127" y="453">opening_hours</text></g>
+<g data-n="libraries" class="t table"><rect x="262.5" y="433.5" width="78" height="26" rx="3"/><path d="M262.5 437.5 h78"/><text class="p" x="271" y="453">libraries</text></g>
+<g data-n="books" class="t table"><rect x="402.5" y="433.5" width="51" height="26" rx="3"/><path d="M402.5 437.5 h51"/><text class="p" x="411" y="453">books</text></g>
+<g data-n="loans" class="t table"><rect x="782.5" y="433.5" width="51" height="26" rx="3"/><path d="M782.5 437.5 h51"/><text class="p" x="791" y="453">loans</text></g>
+<g data-n="returns" class="t table s2b"><rect x="880.5" y="433.5" width="64" height="26" rx="3"/><path d="M880.5 437.5 h64"/><text class="p" x="889" y="453">returns</text></g>
+<g data-n="reservations" class="t table"><rect x="1044.5" y="433.5" width="98" height="26" rx="3"/><path d="M1044.5 437.5 h98"/><text class="p" x="1053" y="453">reservations</text></g>
+<g data-n="readers" class="t table s1a"><rect x="1168.5" y="433.5" width="64" height="26" rx="3"/><path d="M1168.5 437.5 h64"/><text class="p" x="1177" y="453">readers</text></g>
+</g><g class="steps" aria-hidden="true">
+<g><circle cx="313" cy="143" r="8"/><text x="313" y="146.5">1</text></g>
+<g><circle cx="441" cy="176" r="8"/><text x="441" y="179.5">2</text></g>
+<g><circle cx="574" cy="138" r="8"/><text x="574" y="141.5">3</text></g>
+<g><circle cx="686" cy="118" r="8"/><text x="686" y="121.5">4</text></g>
+<g><circle cx="903" cy="86" r="8"/><text x="903" y="89.5">5</text></g>
+<g><circle cx="1057" cy="86" r="8"/><text x="1057" y="89.5">6</text></g>
+<g><circle cx="1072" cy="134" r="8"/><text x="1072" y="137.5">7</text></g>
+</g></svg>

@@ -1,0 +1,164 @@
+<section class="all__part"><h3>Running the agents</h3><div>
+<details open><summary>Chat <span>15</span></summary><ul>
+<li><b>Chats with Codex</b><span class="st st--on">On</span><p>Its answers, commands and changed lines, in a project or in any other folder.</p></li>
+<li><b>Your Codex set-up counts</b><span class="st st--on">On</span><p>Your <code>AGENTS.md</code>, your skills and your MCP servers work in a chat as they do in a terminal.</p></li>
+<li><b>Four permission levels</b><span class="st st--on">On</span><p>Read only, ask before changes, work in the folder, or as set in Codex. You choose for each chat.</p></li>
+<li><b>A card asks for your permission</b><span class="st st--on">On</span><p>It shows the whole command, or the change, and waits: yes, no, or no and stop. Often you can also say yes for this chat, or always.</p></li>
+<li><b>What “always” means</b><span class="st st--on">On</span><p>Commands that begin the same way then run in every chat and in a terminal, without a question and outside the sandbox. A read-only chat keeps its sandbox.</p></li>
+<li><b>A command cannot say yes for you</b><span class="st st--on">On</span><p>A command that Codex runs in its sandbox cannot answer a card for you: Argus refuses it. Only with “as set in Codex” can a model of Codex answer, if your settings allow it.</p></li>
+<li><b>A project’s own Codex settings</b><span class="st st--on">On</span><p>If a project brings its own settings for Codex, Argus says what they do and asks you before they count.</p></li>
+<li><b>A folder of its own</b><span class="st st--you">Your step</span><p>A chat can work in a new git worktree on a new branch, so your own folder stays as it is.</p></li>
+<li><b>Write while it works</b><span class="st st--on">On</span><p>Codex reads your message when its current step is done. Stop ends the work.</p></li>
+<li><b>Agents and servers</b><span class="st st--on">On</span><p>When one of Codex’s agents asks, the card names it. A server that runs on after the answer is listed, with its own Stop.</p></li>
+<li><b>Pictures</b><span class="st st--on">On</span><p>Paste, drop or choose a screenshot.</p></li>
+<li><b>Another model for one chat</b><span class="st st--on">On</span><p>Pick a model and a thinking level that Codex offers, even between two messages.</p></li>
+<li><b>Go on somewhere else</b><span class="st st--you">Your step</span><p>Copy a chat, continue it in a terminal, or continue a terminal session here.</p></li>
+<li><b>Compact now</b><span class="st st--you">Your step</span><p>Codex sums up a long chat when you ask for it, and goes on from there.</p></li>
+<li><b>Search in what was said</b><span class="st st--on">On</span><p>Find a chat by its name or by words in it. Rename chats, or archive them.</p></li>
+</ul></details>
+<details open><summary>Board <span>8</span></summary><ul>
+<li><b>A board for each project</b><span class="st st--on">On</span><p>Backlog, Todo, In progress, Hold, Canceled and Done. Drag a card, or type a title.</p></li>
+<li><b>Contexts</b><span class="st st--you">Your step</span><p>Requirements, decisions and transcripts that you link to an issue. The model reads them with it.</p></li>
+<li><b>Ask and plan</b><span class="st st--you">Your step</span><p>The model answers or writes a plan that you can edit. In both it can only read.</p></li>
+<li><b>Four issues at once</b><span class="st st--you">Your step</span><p>Up to four run at the same time, and each has a Stop. One that is worked on has its own worktree on its own branch.</p></li>
+<li><b>One brief for every model</b><span class="st st--on">On</span><p>The code that matters, facts from the memory and earlier work: the same for Codex, Claude and the APIs.</p></li>
+<li><b>Change the model in the middle</b><span class="st st--you">Your step</span><p>The new model gets what was said before. A line says which model answered, and why.</p></li>
+<li><b>Rules for models</b><span class="st st--you">Your step</span><p>For example: use this model for all plans in this project.</p></li>
+<li><b>Start over</b><span class="st st--you">Your step</span><p>When the first try went wrong, start again in a new worktree, from the old branch or from the main one.</p></li>
+</ul></details>
+<details open><summary>Code review <span>12</span></summary><ul>
+<li><b>The Reviewer</b><span class="st st--you">Needs an API key</span><p>An agent of our own that follows a change through the graph. It never edits a file and never runs your code.</p></li>
+<li><b>What it can read</b><span class="st st--you">Needs an API key</span><p>A pull request, two branches, some commits, or work that is not committed yet.</p></li>
+<li><b>A finding must quote its line</b><span class="st st--you">Needs an API key</span><p>If the quote is not in the file, Argus refuses the finding.</p></li>
+<li><b>No result too early</b><span class="st st--you">Needs an API key</span><p>The Reviewer gives its result only after it has read each changed file, or has said why it left one out.</p></li>
+<li><b>The result</b><span class="st st--you">Needs an API key</span><p>Looks good, changes needed, should be reverted, or open questions. For a pull request also its checks, and if it is merged or deployed.</p></li>
+<li><b>New beside old</b><span class="st st--you">Needs an API key</span><p>The agent gets new functions and tables together with the old ones that are most like them.</p></li>
+<li><b>Your other projects</b><span class="st st--you">Needs an API key</span><p>In every project that has a graph, it also checks who else uses a route, queue, table or function.</p></li>
+<li><b>Names are looked up</b><span class="st st--you">Needs an API key</span><p>If a finding uses a name that is not in this version of the code, Argus marks it.</p></li>
+<li><b>Dismiss with a reason</b><span class="st st--you">Your step</span><p>The reason stays in the memory of the project, and the next review of that file reads it.</p></li>
+<li><b>Ask about the change</b><span class="st st--you">Needs an API key</span><p>You can ask questions, even while the agent is still reading.</p></li>
+<li><b>Post to GitHub</b><span class="st st--you">Your step</span><p>You see the exact text first.</p></li>
+<li><b>A limit for each review</b><span class="st st--you">Needs an API key</span><p>2,000,000 tokens by default. You can change it.</p></li>
+</ul></details>
+<details open><summary>Projects and git <span>6</span></summary><ul>
+<li><b>Every Codex session</b><span class="st st--on">On</span><p>From a terminal, an editor, the Codex app and Argus, by day. Open one and read it.</p></li>
+<li><b>Live</b><span class="st st--on">On</span><p>The sessions that are at work, wait for you or have just ended, in all projects.</p></li>
+<li><b>Worktrees</b><span class="st st--on">On</span><p>What is not committed in each folder, and how many commits it is ahead or behind.</p></li>
+<li><b>Branches</b><span class="st st--on">On</span><p>The history as a graph. If a commit names its agent, you see it, with the Codex session behind it. Some of these links are guesses.</p></li>
+<li><b>Read a change</b><span class="st st--on">On</span><p>Line by line against the main branch. Mark the files you have read.</p></li>
+<li><b>Commit, push, pull request</b><span class="st st--you">Your step</span><p>Each on your click. A commit takes every changed file of the folder. Argus never merges and never forces a push.</p></li>
+</ul></details>
+<details open><summary>Your request <span>9</span></summary><ul>
+<li><b>Code added to your message</b><span class="st st--on">On</span><p>Where to start, what it uses, who uses it, the tests to run. At most 1,500 tokens of code.</p></li>
+<li><b>Templates for 26 kinds of request</b><span class="st st--on">On</span><p>A bug, a review, a test, a commit: how to work, what to check, what to report. The kind is told from English words; other requests get the general one.</p></li>
+<li><b>Templates of your own</b><span class="st st--you">Your step</span><p>A file with a few keywords in its first line, and <code>{request}</code> where your words go.</p></li>
+<li><b>Rules you state are repeated</b><span class="st st--on">On</span><p>“Don’t touch the API” in your first paragraph is repeated under its own heading.</p></li>
+<li><b>A request of several parts becomes a list</b><span class="st st--on">On</span><p>Codex writes the tasks down first.</p></li>
+<li><b>A question stays a question</b><span class="st st--on">On</span><p>It gets no order to change code.</p></li>
+<li><b>A correction gets its own template</b><span class="st st--on">On</span><p>Find what went wrong, and repair only that.</p></li>
+<li><b>The next template is short</b><span class="st st--on">On</span><p>A second request of the same kind only points back to the first one. The general template is sent whole each time.</p></li>
+<li><b>Prompts</b><span class="st st--on">On</span><p>Your last 100 requests since Argus started: as you typed them, and in their template. The added code is not shown there.</p></li>
+</ul></details>
+<details open><summary>Memory <span>6</span></summary><ul>
+<li><b>Facts</b><span class="st st--on">On</span><p>Decisions, conventions and findings. Codex, Claude or the Reviewer stores them; Argus needs no model to find them.</p></li>
+<li><b>Commits</b><span class="st st--on">On</span><p>First the newest 200, then each new one, linked to the files it changed.</p></li>
+<li><b>A new fact can close the old one</b><span class="st st--on">On</span><p>When both have the same key, such as <code>auth.token-expiry</code>. The old one is kept as closed.</p></li>
+<li><b>Pages you can read</b><span class="st st--on">On</span><p>Decisions, conventions and components as Markdown files, in <code>~/.argus/graphs</code>.</p></li>
+<li><b>One memory for all worktrees</b><span class="st st--on">On</span><p>A fact learned in a worktree names its branch.</p></li>
+<li><b>Finished work comes back</b><span class="st st--on">On</span><p>The brief of an issue names up to four earlier runs or reviews.</p></li>
+</ul></details>
+<details open><summary>App and engine <span>13</span></summary><ul>
+<li><b>The eye in the menu bar</b><span class="st st--on">On</span><p>A small panel: the engine, what Argus left out or added in today’s sessions, which chat waits for you, your last projects.</p></li>
+<li><b>Dots</b><span class="st st--on">On</span><p>A dot shows if a session or a chat is running or waits for you, and if an issue or a review is running.</p></li>
+<li><b>Search by name</b><span class="st st--on">On</span><p>⌘K finds sessions, issues, reviews and projects. ⌘1 to ⌘6 open the sections.</p></li>
+<li><b>Light and dark</b><span class="st st--on">On</span><p>Light by default. Dark, or the same as macOS, in Settings.</p></li>
+<li><b>Goes on without the window</b><span class="st st--on">On</span><p>The engine is a program of its own. Chats and issues work on when you close the app.</p></li>
+<li><b>Connect Codex, and take it back</b><span class="st st--you">Your step</span><p>Two lines in Codex’s settings and the graph tools. Disconnect takes exactly these out again.</p></li>
+<li><b>A switch for each part</b><span class="st st--on">On</span><p>Added code, templates and shorter output can each be turned off in Settings, and each rule on the page Rules.</p></li>
+<li><b>Company addresses stay</b><span class="st st--on">On</span><p>If your Codex already uses a gateway, or your company sets its address, Argus does not change this address by itself.</p></li>
+<li><b>Company networks</b><span class="st st--on">On</span><p>It uses the certificates in the Mac’s keychain and the HTTPS proxy of the system settings. It does not read an automatic proxy file (PAC).</p></li>
+<li><b>Your original goes out</b><span class="st st--on">On</span><p>If Argus cannot read or change a request, it sends it as Codex wrote it.</p></li>
+<li><b>Refused once, sent once more</b><span class="st st--on">On</span><p>If the provider refuses a changed request, it goes out again without the new changes.</p></li>
+<li><b>Update now</b><span class="st st--you">Your step</span><p>Checks the file, keeps the old engine, and brings it back if the new one does not answer. Running chats, issues and reviews stop.</p></li>
+<li><b>A page in the browser</b><span class="st st--on">On</span><p>The numbers and switches at 127.0.0.1:8787, also for the engine in Docker.</p></li>
+</ul></details>
+<details open><summary>In a terminal <span>5</span></summary><ul>
+<li><b><code>argus run</code></b><span class="st st--you">Your step</span><p>One task for Codex, with the code it is about. It runs your checks, and when they fail, Codex gets one more try.</p></li>
+<li><b><code>argus check</code></b><span class="st st--you">Your step</span><p>Runs lint, types and tests, and prints only what failed.</p></li>
+<li><b><code>argus wrap</code></b><span class="st st--you">Your step</span><p>The short version of a command’s output, for an agent or a script. In your own terminal window it stays whole.</p></li>
+<li><b><code>argus init</code></b><span class="st st--you">Your step</span><p>A block for <code>AGENTS.md</code> that tells Codex about the graph tools.</p></li>
+<li><b><code>argus usage</code></b><span class="st st--you">Your step</span><p>The tokens of your <code>argus run</code> tasks, with your own prices, and commands that Codex had to correct.</p></li>
+</ul></details>
+</div></section>
+<section class="all__part"><h3>Code graph</h3><div>
+<details open><summary>The graph <span>10</span></summary><ul>
+<li><b>Reads a project by itself</b><span class="st st--on">On</span><p>A git repository is read when Codex first works in it. You can also add a folder.</p></li>
+<li><b>Functions, types, calls, tests</b><span class="st st--on">On</span><p>Read by a parser, in 36 languages.</p></li>
+<li><b>Routes, requests, tables, queues</b><span class="st st--on">On</span><p>In eight languages, with many common frameworks. Of Django it reads the tables, not the routes.</p></li>
+<li><b>Links between services</b><span class="st st--on">On</span><p>From a web page to the route, the function, the queue and the table.</p></li>
+<li><b>Documents</b><span class="st st--on">On</span><p>Headings, keys and ids of Markdown, HTML, CSS, SQL, Prisma, Cypher, YAML, TOML and JSON.</p></li>
+<li><b><code>WHY:</code> and <code>TODO:</code> comments</b><span class="st st--on">On</span><p>They stay with their function, and the model reads them with it.</p></li>
+<li><b>Follows your changes</b><span class="st st--on">On</span><p>Only files that changed are read again, before an answer.</p></li>
+<li><b>A graph for each worktree</b><span class="st st--on">On</span><p>Two versions of the code do not mix.</p></li>
+<li><b>Several repositories</b><span class="st st--you">Your step</span><p>A folder that holds several of them can be one graph, with the links between them.</p></li>
+<li><b>Folders</b><span class="st st--on">On</span><p>Shows the state of each graph. It also names folders, such as build output, that fill every search.</p></li>
+</ul></details>
+<details open><summary>Ask it <span>7</span></summary><ul>
+<li><b>Ask the code</b><span class="st st--on">On</span><p>Fourteen kinds of question in plain English, with ⌘K or <code>argus ask</code>.</p></li>
+<li><b>Ten tools for agents</b><span class="st st--on">On</span><p>Codex can search, trace and check a change in the graph by itself. Over MCP, also for other agents.</p></li>
+<li><b><code>argus impact</code></b><span class="st st--you">After <code>argus index</code></span><p>What a change reaches: code, tests, endpoints and tables.</p></li>
+<li><b><code>argus trace</code> and <code>deps</code></b><span class="st st--you">After <code>argus index</code></span><p>What a function calls, what calls it, and what it is linked to.</p></li>
+<li><b><code>argus arch</code>, <code>map</code>, <code>overview</code></b><span class="st st--you">After <code>argus index</code></span><p>Services, endpoints, queues and tables, and the functions that most code depends on.</p></li>
+<li><b><code>argus search</code> and <code>pack</code></b><span class="st st--you">After <code>argus index</code></span><p>Functions by a part of their name, and the code to read first for a task.</p></li>
+<li><b><code>argus query</code></b><span class="st st--you">After <code>argus index</code></span><p>Your own questions to the graph, in Cypher.</p></li>
+</ul></details>
+<details open><summary>What is slow <span>2</span></summary><ul>
+<li><b>Flame graph</b><span class="st st--you">Your step</span><p>A recorded profile, linked to your functions.</p></li>
+<li><b>Note: where the time goes</b><span class="st st--count">Counted</span><p>For a request about speed, Argus can name the slow functions of your last recording.</p></li>
+</ul></details>
+</div></section>
+<section class="all__part"><h3>Ontology</h3><div>
+<details open><summary>What follows <span>3</span></summary><ul>
+<li><b>15 kinds of links, five rules</b><span class="st st--on">On</span><p>What is linked, and what follows: covers, reaches, affects, depends on, flows to.</p></li>
+<li><b>Certain, maybe, unknown</b><span class="st st--on">On</span><p>Each answer says how sure it is, and why.</p></li>
+<li><b>The steps of an answer</b><span class="st st--on">On</span><p>A click on a row shows each link it follows from, with file and line.</p></li>
+</ul></details>
+<details open><summary>What is there already <span>5</span></summary><ul>
+<li><b>Tables</b><span class="st st--on">On</span><p>Columns, keys, and who reads and writes each table, from migrations, schema files and classes. Also as a diagram, and with <code>argus schema</code>.</p></li>
+<li><b>pgvector and graph databases</b><span class="st st--on">On</span><p>Vector columns with their indexes, and the labels and links of Neo4j, Kuzu and LadybugDB.</p></li>
+<li><b><code>argus same</code></b><span class="st st--you">Your step</span><p>Functions that repeat another one, in the files you changed or, with <code>--all</code>, in the whole project.</p></li>
+<li><b>Note: this table exists</b><span class="st st--count">Counted</span><p>When Codex has added a table, Argus can name the old tables that are most like it.</p></li>
+<li><b>Note: this code exists</b><span class="st st--count">Counted</span><p>When Codex has written a function a second time, Argus can say where the first one is.</p></li>
+</ul></details>
+</div></section>
+<section class="all__part"><h3>Token efficiency</h3><div>
+<details open><summary>Shorter output <span>5</span></summary><ul>
+<li><b>Eight rules that are on</b><span class="st st--on">On</span><p>Tests and builds, searches, long outputs, lines and outputs that were there before, equal lines in a row, lists of paths, and JSON.</p></li>
+<li><b>Six rules that count</b><span class="st st--count">Counted</span><p>File outlines, long lines, progress lines and lock files can be switched on. Two can only measure.</p></li>
+<li><b>Shorter before Codex reads it</b><span class="st st--off">Off</span><p>The commands that Argus knows run through it, and Codex gets a short version with the same exit code.</p></li>
+<li><b>The whole output stays</b><span class="st st--on">On</span><p>Codex gets it when it runs the same command again before changing anything. A long output that was cut is also kept in a file for two days.</p></li>
+<li><b>A rule steps back</b><span class="st st--on">On</span><p>When Codex asks for the whole output too often, that rule goes back to counting.</p></li>
+</ul></details>
+<details open><summary>The conversation <span>8</span></summary><ul>
+<li><b>The same bytes each time</b><span class="st st--on">On</span><p>What was sent once is repeated exactly, so the provider’s cache still fits.</p></li>
+<li><b>Who broke the cache</b><span class="st st--on">On</span><p>If the start of a conversation changes, the app says whether Codex or Argus did it.</p></li>
+<li><b>What is in every request</b><span class="st st--on">On</span><p>Codex’s instructions and tools with their size, and the tools that were never used.</p></li>
+<li><b>A summary at 150,000 tokens</b><span class="st st--on">On</span><p>Codex sums up a long conversation sooner than it does alone. You can choose another number.</p></li>
+<li><b>A map after the summary</b><span class="st st--test">Test</span><p>The files Codex changed, who uses them, and the last checks.</p></li>
+<li><b>A line against going in circles</b><span class="st st--test">Test</span><p>It asks Codex not to discuss again what is already decided.</p></li>
+<li><b>A line to read several files at once</b><span class="st st--off">Off</span><p>It asks Codex to read several files in one step, not one after the other.</p></li>
+<li><b>Thinking level for small tasks</b><span class="st st--count">Counted</span><p>The graph says how far a task reaches. Argus only writes down which level it would choose.</p></li>
+</ul></details>
+<details open><summary>The numbers <span>10</span></summary><ul>
+<li><b>Dashboard</b><span class="st st--on">On</span><p>The tokens of the last 24 hours, 7 days or 30 days, by project and by model, and a map of the last year.</p></li>
+<li><b>Tokens of each session</b><span class="st st--on">On</span><p>Input, the part from the cache, output, thinking and requests, as the provider counted them.</p></li>
+<li><b>Request by request</b><span class="st st--on">On</span><p>Open a session to see its requests: the tokens of each, and how many Argus added and left out. Kept until the engine restarts.</p></li>
+<li><b>Tokens saved, or added</b><span class="st st--on">On</span><p>What Argus left out, minus what it added. Its own count, not a measured saving.</p></li>
+<li><b>Does Argus save?</b><span class="st st--off">Off</span><p>A share of your conversations goes out without the added code, the notes and the rules, and both groups are compared. It needs ten or more in each.</p></li>
+<li><b>Replay</b><span class="st st--you">Your step</span><p>Runs the rules over your last 30 days and shows what they would have left out. Nothing is sent.</p></li>
+<li><b>Import</b><span class="st st--you">Your step</span><p>The token counts of sessions from before Argus.</p></li>
+<li><b>What if Codex summed up sooner?</b><span class="st st--you">Your step</span><p>Argus calculates it from your own long sessions.</p></li>
+<li><b><code>argus ab</code></b><span class="st st--you">Your step</span><p>Your own tasks with Argus off and on, each checked by a command of yours. It uses tokens.</p></li>
+<li><b><code>argus report</code></b><span class="st st--you">Your step</span><p>All numbers as text. <code>--redact</code> leaves your task texts and folders out.</p></li>
+</ul></details>
+</div></section>

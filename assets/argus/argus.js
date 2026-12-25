@@ -1,92 +1,97 @@
-// The film and a few small helpers. The page can be read without any of this.
+// The page works without this file. It adds: any place on the map can be asked about, the link of the part in view,
+// a place in the Tab order for boxes that scroll, the way to the install part after a click on Download, and Copy.
+// On a narrow window the long list of features starts with only its first group open.
 (() => {
-  const root = document.documentElement, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const film = $('.film'), beats = $$('.beat'), tabs = $$('.bar .tab'), run = $('.bar .run'), motion = $('.bar .motion');
-  const fits = matchMedia('(min-width:900px) and (min-height:620px)'), reduce = matchMedia('(prefers-reduced-motion:reduce)');
-  const moves = () => !reduce.matches || root.dataset.motion === 'on';
-  const STEP = .8, DWELL = [5000, 7500, 7000, 5000, 8500, 7000]; // 40 s in all
-  let now = 0, last = 0, shut = 0, late = 0, next = 0, frame = 0;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Show one scene. Some scenes have a second picture: it comes after 900 ms.
-  const show = i => {
-    now = i;
-    beats.forEach((b, n) => { b.classList.toggle('is-on', n === i); if (n !== i) b.classList.remove('is-late'); });
-    tabs.forEach((t, n) => { t.classList.toggle('is-on', n === i); n === i ? t.setAttribute('aria-current', 'step') : t.removeAttribute('aria-current'); });
-    clearTimeout(late);
-    late = setTimeout(() => beats[i].classList.add('is-late'), 900);
+  // 1. The map. The answers are the real ones of `argus ask`, saved in one file that is loaded at first use.
+  const map = $('.map'), form = $('.any'), place = $('#place'), out = $('[data-line="0"]');
+  const key = $$('.key p span'), asked = $$('button', form), nodes = $$('.t[data-n]', map), lines = $$('.l', map), radios = $$('[name=line]', map);
+  const file = new URL('answers.json', document.currentScript?.src || $('script[src*="argus.js"]').src);
+  const KINDS = [['fn', 'Functions'], ['type', 'Types'], ['door', 'Web routes'], ['queue', 'Queue'], ['table', 'Tables'], ['test', 'Tests']];
+  const SURE = { c: ['certain', 'Certain'], m: ['maybe', 'Maybe'], u: ['unknown', 'Unknown'] };
+  let answers, q = 0;
+  const el = (tag, text, cls) => { const x = document.createElement(tag); if (text) x.append(...text.split(/`([^`]+)`/).map((t, i) => { if (i % 2 === 0) return t; const c = document.createElement('code'); c.textContent = t; return c; })); if (cls) x.className = cls; return x; };
+  const say = (a, b) => { key[0].textContent = a; key[1].textContent = b; };
+  const clear = () => { [...nodes, ...lines].forEach(n => n.classList.remove('is-a', 'is-b', 'is-l')); asked.forEach(b => b.setAttribute('aria-pressed', 'false')); };
+
+  const show = async name => {
+    if (!name) return;
+    try { answers ??= await (await fetch(file)).json(); } catch { answers = undefined; }
+    if (place.value !== name) return; // another place was chosen meanwhile
+    radios.forEach(r => { r.checked = false; });
+    clear();
+    if (!answers) { $('#said').textContent = 'The answers could not be loaded.'; out.replaceChildren(el('p', 'The answers could not be loaded. Try it again in a moment.')); return; }
+    const all = answers[name];
+    asked.forEach((b, i) => { b.disabled = !all[i]; });
+    if (!all[q]) q = all.findIndex(Boolean);
+    asked[q].setAttribute('aria-pressed', 'true');
+    const [headline, groups, on, links] = all[q];
+    say('The place you chose', 'In the answer');
+    nodes.forEach(n => { n.classList.toggle('is-a', n.dataset.n === name); n.classList.toggle('is-b', n.dataset.n !== name && on.includes(n.dataset.n)); });
+    const lit = new Set(links.map(l => l.join('\n')));
+    lines.forEach(l => l.classList.toggle('is-l', lit.has(l.dataset.a + '\n' + l.dataset.b)));
+
+    const first = document.createElement('div'); first.append(el('h2', headline), el('p', 'The answer of Argus to this question, saved for this page without its steps and notes.'));
+    if (all[3]) first.append(el('p', all[3]));
+    const cols = [document.createElement('div'), document.createElement('div')];
+    groups.forEach(([title, sure, rows], i) => {
+      const box = cols[groups.length > 1 && i >= Math.ceil(groups.length / 2) ? 1 : 0], h = el('h3', title + ' '), ul = document.createElement('ul');
+      h.append(el('i', SURE[sure][1], SURE[sure][0]));
+      rows.forEach(([text, at]) => { const li = el('li', text); if (at) li.append(el('span', '`' + at + '`', 'at')); ul.append(li); });
+      box.append(h, ul);
+    });
+    out.replaceChildren(first, ...cols);
+    $('#said').textContent = headline.replaceAll('`', '');
   };
-  // A cut is a blink. Never two blinks within 600 ms.
-  const cut = i => {
-    if (i === now) return;
-    const t = performance.now(), plain = !moves() || t - last < 600;
-    last = t; clearTimeout(shut); film.classList.remove('is-shut');
-    if (plain) return show(i);
-    now = i; film.classList.add('is-shut');
-    shut = setTimeout(() => { show(i); void film.offsetWidth; film.classList.remove('is-shut'); }, 140);
-  };
-  const at = () => {
-    frame = 0;
-    if (!root.classList.contains('has-film')) return;
-    const y = -film.getBoundingClientRect().top, h = innerHeight;
-    film.classList.toggle('is-wide', y > -h * .18);
-    cut(Math.max(0, Math.min(5, Math.floor(y / (h * STEP) + .35))));
-  };
-  const soon = () => { frame = frame || requestAnimationFrame(at); };
-  const top = i => film.getBoundingClientRect().top + scrollY + i * innerHeight * STEP + 2;
-  const go = i => scrollTo({ top: top(i), behavior: moves() ? 'smooth' : 'auto' });
 
-  // Play scrolls from scene to scene. Any input stops it, apart from a press on its own button.
-  const stop = () => { clearTimeout(next); next = 0; run.textContent = 'Play'; };
-  const play = i => { go(i); run.textContent = 'Pause'; next = setTimeout(() => i < 5 ? play(i + 1) : stop(), DWELL[i]); };
-  const mode = () => { stop(); root.classList.toggle('has-film', fits.matches); at(); };
-
-  tabs.forEach((t, i) => { t.onclick = () => { stop(); go(i); }; });
-  run.onclick = () => next ? stop() : play(now === 5 ? 0 : now);
-  $('.play').onclick = () => { play(0); run.focus({ preventScroll: true }); };
-  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, ev => {
-    const own = e !== 'wheel' && ev.target.closest?.('.run') && (e !== 'keydown' || ev.key === ' ' || ev.key === 'Enter');
-    if (next && !own) stop();
-  }, { passive: true }));
-  document.addEventListener('visibilitychange', () => { if (document.hidden && next) stop(); });
-  addEventListener('scroll', soon, { passive: true });
-  addEventListener('resize', soon);
-  fits.addEventListener('change', mode);
-  addEventListener('beforeprint', () => root.classList.remove('has-film'));
-  addEventListener('afterprint', mode);
-
-  // "Turn motion on" is for people with Reduce Motion who want to see the blinks.
-  const label = () => { motion.hidden = !reduce.matches; motion.textContent = root.dataset.motion === 'on' ? 'Turn motion off' : 'Turn motion on'; };
-  motion.onclick = () => {
-    const on = root.dataset.motion !== 'on';
-    on ? root.dataset.motion = 'on' : delete root.dataset.motion;
-    try { on ? localStorage.setItem('argus-motion', 'on') : localStorage.removeItem('argus-motion'); } catch { /* private window */ }
-    label();
-  };
-  reduce.addEventListener('change', label);
-  label(); mode(); show(now);
-
-  // The other pictures open like an eye, once, when a third of them is in view.
-  if (moves() && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(all => all.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { threshold: .33 });
-    $$('.beat:not(:first-child) .shot, .start .shot').forEach(s => { if (s.getBoundingClientRect().top > innerHeight) { s.classList.add('peek'); io.observe(s); } });
+  if (form && window.fetch && CSS.supports('selector(:has(a))')) {
+    KINDS.forEach(([cls, label]) => {
+      const g = document.createElement('optgroup'); g.label = label;
+      nodes.filter(n => n.classList.contains(cls)).map(n => n.dataset.n).sort((a, b) => a.localeCompare(b)).forEach(n => g.append(new Option(n, n)));
+      place.append(g);
+    });
+    const pick = name => { place.value = name; show(name); };
+    $('.map__svg').addEventListener('click', e => { const n = e.target.closest('.t[data-n]'); if (n) pick(n.dataset.n); });
+    place.onchange = () => show(place.value);
+    asked.forEach((b, i) => { b.onclick = () => { q = i; place.value ? show(place.value) : pick('save_return'); }; });
+    form.onsubmit = e => e.preventDefault();
+    radios.forEach(r => r.addEventListener('change', () => { clear(); say('In the answer', 'Linked to it'); $('#said').textContent = ''; place.value = ''; asked.forEach(b => { b.disabled = false; }); }));
+    // The browser may bring a chosen place back with the page: show it again, or the first line
+    addEventListener('pageshow', () => { if (!radios.some(r => r.checked)) place.value ? show(place.value) : radios[0].click(); });
+    clear(); form.hidden = false; map.classList.add('is-live');
   }
 
-  // A box gets a place in the Tab order only while it scrolls.
-  const boxes = $$('.rules, main pre');
-  const keys = () => boxes.forEach(b => { b.scrollWidth > b.clientWidth || b.scrollHeight > b.clientHeight ? b.tabIndex = 0 : b.removeAttribute('tabindex'); });
+  // 2. The link of the part in view
+  const toc = $$('.toc a'), parts = toc.map(a => $(a.hash));
+  if ('IntersectionObserver' in window) {
+    const mark = () => {
+      const y = innerHeight * .35; let here = -1;
+      parts.forEach((p, i) => { if (p.getBoundingClientRect().top <= y) here = i; });
+      toc.forEach((a, i) => { a.classList.toggle('is-here', i === here); i === here ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+      if (here > -1) toc[here].parentElement.scrollTo({ left: toc[here].offsetLeft - 24 });
+    };
+    const io = new IntersectionObserver(mark, { rootMargin: '-35% 0px -64% 0px' });
+    $$('main > section').forEach(s => io.observe(s));
+  }
+
+  if (innerWidth < 700) $$('.all details').forEach((d, i) => { d.open = i === 0; });
+
+  // 3. A box gets a place in the Tab order only while it scrolls
+  const boxes = $$('main pre');
+  const keys = () => boxes.forEach(b => { b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1 ? b.tabIndex = 0 : b.removeAttribute('tabindex'); });
   addEventListener('resize', keys);
   $$('details').forEach(d => d.addEventListener('toggle', keys));
   keys();
 
-  // After a click on Download, macOS asks a question. The answer is in the install part, so go there.
+  // 4. After a click on Download, macOS asks a question. The answer is in the install part, so go there
   $$('[data-download]').forEach(a => a.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    setTimeout(() => $('#install').scrollIntoView({ behavior: moves() ? 'smooth' : 'auto' }), 400);
+    setTimeout(() => { const i = $('#install'); i.focus({ preventScroll: true }); i.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); }, 400);
   }));
 
-  const share = $('.share');
-  if (navigator.share) { share.hidden = false; share.onclick = () => navigator.share({ title: document.title, url: location.origin + location.pathname }).catch(() => {}); }
-
+  // 5. Copy
   const copy = $('.copy');
   if (navigator.clipboard) {
     copy.hidden = false;
