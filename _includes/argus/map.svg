@@ -1,4 +1,4 @@
-<svg class="map__svg" viewBox="0 0 1240 492" role="img" aria-labelledby="map-t" aria-describedby="map-d"><title id="map-t">The code graph of a small city library</title>
+<svg class="map__svg" viewBox="0 0 1240 492" role="img" aria-labelledby="map-t map-d"><title id="map-t">The code graph of a small city library</title>
 <desc id="map-d">Three services stand side by side: website, loans_api and mailer, with the seven tables of the database below. Lines join functions, web routes, a queue, tables and tests. The places that belong to the chosen line are lit.</desc>
 <g class="svc"><rect x="0.5" y="0.5" width="435" height="390" rx="10"/><text x="16" y="28">website<tspan dx="8">TypeScript</tspan></text></g>
 <g class="svc"><rect x="446.5" y="0.5" width="465" height="390" rx="10"/><text x="462" y="28">loans_api<tspan dx="8">Python</tspan></text></g>
@@ -27,10 +27,10 @@
 <path class="l" data-a="POST /books/{}/return" data-b="returnBookHandler" d="M143.1 144.0 C151.1 144.0 145.0 144.0 153.0 144.0"/>
 <path class="l" data-a="GET /books/{}" data-b="showBookHandler" d="M96.7 84.0 C124.8 84.0 124.8 84.0 153.0 84.0"/>
 <path class="l" data-a="POST /loans/renew" data-b="renew_loan" d="M562.6 244.0 C571.8 244.0 571.8 244.0 581.0 244.0"/>
-<path class="l" data-a="findBook" data-b="books" d="M405 96 H414 Q422 96 422 104 V433"/>
+<path class="l" data-a="findBook" data-b="books" d="M405 96 H417 Q425 96 425 104 V433"/>
 <path class="l" data-a="find_loan" data-b="loans" d="M786 172 H800 Q808 172 808 180 V433"/>
 <path class="l" data-a="nextReader" data-b="reservations" d="M1130 237 V433"/>
-<path class="l" data-a="setStatus" data-b="books" d="M412 132 H422 Q430 132 430 140 V433"/>
+<path class="l" data-a="setStatus" data-b="books" d="M412 132 H424 Q432 132 432 140 V433"/>
 <path class="l" data-a="save_due_day" data-b="loans" d="M803 244 H803 Q808 244 808 252 V433"/>
 <path class="l" data-a="opening_hours" data-b="libraries" d="M222 446 H262"/>
 <path class="l" data-a="books" data-b="libraries" d="M402 446 H340"/>
@@ -40,6 +40,10 @@
 <path class="l" data-a="reservations" data-b="books" d="M428 459 V473 Q428 480 436 480 H1085 Q1093 480 1093 473 V459"/>
 <path class="l" data-a="reservations" data-b="readers" d="M1142 446 H1168"/>
 <path class="l" data-a="test_late_book_is_not_renewed" data-b="NotRenewed" d="M692.7 358.0 C750.8 358.0 750.8 316.0 809.0 316.0"/>
+<path class="l" data-a="findBook" data-b="Book" d="M405 96 H410 Q418 96 418 104 V374 Q418 382 410 382 H30 Q22 382 22 375 V373"/>
+<path class="l" data-a="rankTitles" data-b="Title" d="M22 311 C22 338 94 330 94 359"/>
+<path class="l" data-a="score" data-b="Title" d="M144 311 C144 338 94 330 94 359"/>
+<path class="l" data-a="slipLines" data-b="Book" d="M155 252 H16 Q8 252 8 260 V358 Q8 366 15 366"/>
 <path class="l s1b" data-a="return_loan" data-b="days_late" d="M684.5 154.0 C692.5 154.0 689.0 208.0 697.0 208.0"/>
 <path class="l s1b" data-a="return_loan" data-b="find_loan" d="M684.5 154.0 C692.5 154.0 689.0 172.0 697.0 172.0"/>
 <path class="l s2b" data-a="save_return" data-b="connect" d="M800.5 136.0 C808.5 136.0 801.0 154.0 809.0 154.0"/>
@@ -60,7 +64,7 @@
 <path class="l s1b s3a" data-a="publish_book_returned" data-b="book.returned" d="M872.8 100.0 C902.9 100.0 902.9 100.0 933.0 100.0"/>
 <path class="l s1b s3a" data-a="book.returned" data-b="handleBookReturned" d="M1047.2 100.0 C1055.2 100.0 1055.0 100.0 1063.0 100.0"/>
 <path class="l s1b s2b s3a" data-a="POST /loans/return" data-b="return_loan" d="M569.2 154.0 C577.2 154.0 573.0 154.0 581.0 154.0"/>
-<path class="same s4a" d="M326 252 C310 252 310 60 326 60"/>
+<path class="same s4a" d="M326 252 C296 252 296 60 326 60"/>
 </g><g class="things">
 <g data-n="GET /books/{}" class="t door"><rect x="14.5" y="66.5" width="78" height="36" rx="6"/><text class="m" x="23" y="81">GET</text><text class="p" x="23" y="95">/books/{}</text></g>
 <g data-n="POST /books/{}/return" class="t door"><rect x="14.5" y="126.5" width="124" height="36" rx="6"/><text class="m" x="23" y="141">POST</text><text class="p" x="23" y="155">/books/{}/return</text></g>
@@ -106,7 +110,7 @@
 <g data-n="libraries" class="t table"><rect x="262.5" y="433.5" width="78" height="26" rx="3"/><path d="M262.5 437.5 h78"/><text class="p" x="271" y="453">libraries</text></g>
 <g data-n="books" class="t table"><rect x="402.5" y="433.5" width="51" height="26" rx="3"/><path d="M402.5 437.5 h51"/><text class="p" x="411" y="453">books</text></g>
 <g data-n="loans" class="t table"><rect x="782.5" y="433.5" width="51" height="26" rx="3"/><path d="M782.5 437.5 h51"/><text class="p" x="791" y="453">loans</text></g>
-<g data-n="returns" class="t table s2b"><rect x="880.5" y="433.5" width="64" height="26" rx="3"/><path d="M880.5 437.5 h64"/><text class="p" x="889" y="453">returns</text></g>
+<g data-n="returns" class="t table s2a"><rect x="880.5" y="433.5" width="64" height="26" rx="3"/><path d="M880.5 437.5 h64"/><text class="p" x="889" y="453">returns</text></g>
 <g data-n="reservations" class="t table"><rect x="1044.5" y="433.5" width="98" height="26" rx="3"/><path d="M1044.5 437.5 h98"/><text class="p" x="1053" y="453">reservations</text></g>
 <g data-n="readers" class="t table s1a"><rect x="1168.5" y="433.5" width="64" height="26" rx="3"/><path d="M1168.5 437.5 h64"/><text class="p" x="1177" y="453">readers</text></g>
 </g><g class="steps" aria-hidden="true">

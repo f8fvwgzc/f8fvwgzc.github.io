@@ -1,0 +1,14 @@
+## Already there
+Tables whose names are closest to this request (7 in all):
+- returns(id, loan_id, days_late, <mark>note</mark>, came_back) db/migrations/003_returns.sql:1
+Use or extend what fits before you add another one.
+
+## Start here
+loans_api/store.py:32-38  function save_return
+def save_return(loan_id, late, <mark>note</mark>=None):
+    """Write down that a book came back."""
+    with connect() as conn, conn.cursor() as cur:
+        cur.execute(
+            "INSERT INTO returns (loan_id, days_late, note) VALUES (%s, %s, %s)",
+            (loan_id, late, note),
+        )

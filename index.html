@@ -51,12 +51,14 @@ image:
       <li><code>start</code> of the mailer uses <code>handleBookReturned</code></li>
       <li>The route is <code>POST /loans/return</code>, the queue is <code>book.returned</code></li>
       <li>The test to run is <code>test_return_loan</code></li>
-      <li class="is-guess"><code>returnLoan</code> of the website may use them. Codex is told: “Check before relying on these”</li>
+      <li class="is-guess"><code>returnLoan</code> of the website may use them. Only the web address matches, so Codex is told to check it</li>
     </ul></div>
   </div>
   <div class="panel" data-line="2">
     <div><h2>It is there already.</h2><p>The function takes a note, and the table has the column. Codex reads that before it can add a second one.</p></div>
-    <div><h3>Start here, with the source</h3><ul>
+    <div><h3>Already there</h3><ul>
+      <li><code>returns(id, loan_id, days_late, note, came_back)</code><code class="at">db/migrations/003_returns.sql:1</code></li>
+    </ul><h3>Start here, with the source</h3><ul>
       <li><code>save_return</code><code class="at">loans_api/store.py:32-38</code></li>
     </ul><pre><code>def save_return(loan_id, late, note=None):
     …
@@ -94,7 +96,7 @@ image:
   </div>
   <p class="sr" role="status" id="said"></p>
   <div class="panel" data-line="0"></div>
-  <p class="small map__note">A small city library, written for this page: 28 files, nearly all in Python, TypeScript and SQL.<span class="wide"> The map shows the main part of its graph, as Argus {{ a.version }} built it. A circle is a function, a small square is a type, a box is a web route or a table, the pill is a queue, and a check mark is a test.</span></p>
+  <p class="small map__note">A small city library, written for this page: 29 files, nearly all in Python, TypeScript and SQL.<span class="wide"> The map shows the main part of its graph, as Argus {{ a.version }} built it. A circle is a function, a small square is a type, a box is a web route or a table, the pill is a queue, and a check mark is a test.</span></p>
 </section>
 
 <section class="harness" id="harness">
@@ -121,12 +123,12 @@ image:
   </div>
 
   <figure class="strip">
-    <div class="strip__bar" aria-hidden="true"><i style="flex-grow:64622"></i><i class="is-you"></i><i class="is-tpl" style="flex-grow:231"></i><i class="is-add" style="flex-grow:5659"></i></div>
+    <div class="strip__bar" aria-hidden="true"><i style="flex-grow:64618"></i><i class="is-you"></i><i class="is-tpl" style="flex-grow:231"></i><i class="is-add" style="flex-grow:4319"></i></div>
     <figcaption>
-      <p><b>64,622</b> characters are Codex’s own instructions and tools</p>
+      <p><b>64,618</b> characters are Codex’s own instructions and tools</p>
       <p class="is-you"><b>40</b> are yours, the thin line</p>
       <p class="is-tpl"><b>231</b> are the template</p>
-      <p class="is-add"><b>5,659</b> are code and memory from Argus</p>
+      <p class="is-add"><b>4,319</b> are code and memory from Argus</p>
     </figcaption>
   </figure>
 
@@ -136,13 +138,11 @@ image:
 - The direct answer or result first.
 - Then the key details, as a short list.</pre><p><b>Template</b>This is the general one. There are 26 templates, for example for a bug, a test or a review. Each is a file you can edit.</p></div>
     <div class="doc__row is-add"><pre>## In short
-- The change starts at loans_api.events.publish_book_returned (loans_api/events.py:7),
-  loans_api.routes.return_loan (loans_api/routes.py:20), mailer.src.consumer.handleBookReturned
-  (mailer/src/consumer.ts:9) and 1 more.
-- Covered by 1 test(s): loans_api.tests.test_routes.test_return_loan.
-- It reaches endpoint POST /loans/return, queue book.returned.</pre><p><b>Code graph</b>Where the change starts, what it reaches and which test covers it.</p></div>
+- Changing the starting points affects at least 2 symbol(s) in 2 files: 1 directly,
+  1 in 2 steps; 1 of them matched by path only.
+- Covered by at least 1 test(s) in 1 file.</pre><p><b>Code graph</b>What a change here affects, and whether a test covers it. “At least” means that there can be more.</p></div>
     <div class="doc__row is-add"><pre>## Start here
-loans_api/routes.py:20-27  function loans_api.routes.return_loan
+loans_api/routes.py:20-27  function return_loan
 
 @router.post("/return")
 def return_loan(payload: dict):
@@ -152,17 +152,21 @@ def return_loan(payload: dict):
     save_return(loan.id, late, payload.get("note"))
     publish_book_returned(loan.book_id)
     return {"days_late": late}</pre><p><b>Code graph</b>The source code itself. Argus sends three more places, and one of them is a table.</p></div>
-    <div class="doc__row is-guess"><pre>## Check before relying on these (not verified by the graph)
-website.src.loansClient.returnLoan -&gt; /loans/return  CALLS_API inferred 0.60</pre><p><b>A guess</b>Only the web address matches. 0.60 is how sure Argus is, from 0 to 1. So Codex is told to check it.</p></div>
-    <div class="doc__row is-mem"><pre>- [decision] A returned book goes back to its own library, unless a reader waits for it.</pre><p><b>Memory</b>A decision that was stored earlier. Argus also names three commits that changed this code.</p></div>
+    <div class="doc__row is-guess"><pre>## Used by (affected if the starting points change)
+hop 1 mailer/src/consumer.ts: start 17-20 at 19 (uses handleBookReturned)
+hop 2 website/src/loansClient.ts [inferred 0.60]: returnLoan 11-14
+
+## Tests to run
+loans_api/tests/test_routes.py: test_return_loan 5-8</pre><p><b>Who uses it, and one guess</b>In the line with “inferred”, only the web address matches. 0.60 is how sure Argus is, from 0 to 1. So Codex is told to check it.</p></div>
+    <div class="doc__row is-mem"><pre>- [decision] A returned book goes back to its own library, unless a reader waits for it.</pre><p><b>Memory</b>A decision that was stored earlier. Argus also names three commits that fit the request.</p></div>
     <details class="fold"><summary>Shortened here. Show the whole text, as it was sent</summary><pre class="whole" tabindex="0" role="group" aria-label="The whole text that was sent">{% include argus/sent.txt %}</pre></details>
   </div>
 
   <div class="pair">
-    <div><h3>It does not always find a place</h3><p>“Do not renew a late book” got no code: the words did not lead Argus to a place. Then Codex searches as it always does, or asks the graph itself. We have not measured how often this happens.</p></div>
+    <div><h3>It does not always find a place</h3><p>“Charge a fee when a book is lost” got no code: the words did not lead Argus to a place. Then Codex searches as it always does, or asks the graph itself. How often this happens in daily work is not measured.</p></div>
     <div><h3>What is added has a limit</h3><p>The added text stays in the conversation, so it goes out again with every later request. A first message gets at most 1,500 tokens of code and 300 of memory, a later one at most 600 in all. After about 3,000 tokens, later messages get no more code until Codex sums up the conversation. The brief of an issue can be longer.</p></div>
   </div>
-  <p class="small">Recorded with Argus {{ a.version }} and Codex 0.180.0. No real model was used here: a small test program gave the answers. Argus also sent one more line of 256 characters, which it is still testing.</p>
+  <p class="small">Recorded with Argus {{ a.version }} and Codex 0.180.0. No real model was used here: a small test program gave the answers.</p>
 
   <div class="words">
     <h3>What else happens to your words</h3>
@@ -215,12 +219,13 @@ loans_api/store.py:32:def save_return(loan_id, late, note=None):</code></pre>
   </div>
 
   <div class="three">
-    <div><h3>A parser builds it, not a model</h3><p>It reads functions, types, calls and tests, and also web routes, requests, queues and tables. The graph is stored on your Mac, in LadybugDB, a graph database inside Argus.</p></div>
+    <div><h3>A parser builds it, not a model</h3><p>It reads functions, types, components, calls and tests, and also web routes, requests, queues and tables. The graph is stored on your Mac, in LadybugDB, a graph database inside Argus.</p></div>
     <div><h3>It follows your work</h3><p>A git repository is read when Codex first works in it, or when you add its folder. Before an answer, Argus reads the files that changed. Each git worktree has its own graph. A folder with several repositories can be one graph, with the links between them.</p></div>
     <div><h3>Your agents can ask it too</h3><p>Codex gets ten tools: find code, follow a call path, see what a change affects, look up a decision. Nine only read, and the tenth stores a fact in the memory. Claude Code and other programs that speak MCP can use them too, at <code>http://127.0.0.1:8787/mcp</code>.</p></div>
   </div>
   <dl class="langs">
     <div><dt>Calls, and with the usual frameworks also routes, requests, tables and queues</dt><dd>Python, TypeScript, JavaScript, Java, Kotlin, Go, C#, Rust</dd></div>
+    <div><dt>Components, with their markup</dt><dd>React, Vue, Svelte, Astro</dd></div>
     <div><dt>Functions and calls</dt><dd>Scala, Groovy, C, C++, CUDA, Swift, Objective-C, Dart, Ruby, PHP, Perl, Lua, Luau, Bash, PowerShell, R, Julia, Elixir, Erlang, Gleam, Haskell, OCaml, F#, Elm, Clojure, Zig, Nix, Solidity</dd></div>
     <div><dt>Headings, keys and ids</dt><dd>HTML, CSS, Markdown, SQL, Prisma, Cypher, YAML, TOML, JSON</dd></div>
   </dl>
@@ -250,9 +255,9 @@ loans_api/store.py:32:def save_return(loan_id, late, note=None):</code></pre>
   </ul>
   <p class="small rules__links">The 15 links: contains, imports, calls, extends, implements, names, handles, sends a request to, reads, writes, publishes to, consumes, is tested by, depends on, refers to. “Depends on” is a link between two services, and the rule follows it further.</p>
   <div class="sure">
-    <div><h3><i class="certain">Certain</i></h3><p>The source says it. Four projects were checked by hand: of 92 certain calls, 1 was wrong.</p></div>
-    <div><h3><i class="maybe">Maybe</i></h3><p>Only the name or the web address matches. Of 180 such calls in three projects, 13 were wrong.</p></div>
-    <div><h3><i class="unknown">Unknown</i></h3><p>The code names something of the project, but Argus cannot find what it is. This was so for 3% to 40% of the calls inside a project, in eight projects. Then the answer says “at least”.</p></div>
+    <div><h3><i class="certain">Certain</i></h3><p>The source says it. AI reviewers looked up 260 such links of ten projects in the source, one by one. All were right.</p></div>
+    <div><h3><i class="maybe">Maybe</i></h3><p>Only a name, a base type or a web address matches. Of 120 such links in the same projects, 15 were wrong.</p></div>
+    <div><h3><i class="unknown">Unknown</i></h3><p>The code names something of the project, but Argus cannot find what it is. This was so for 0.2% to 33% of the calls inside a project, in eleven projects. Then the answer says “at least”.</p></div>
   </div>
   <p class="onto__end">An answer is as sure as its weakest link. You see the ontology in the answers of the graph, where a click shows each step. It is there for correct answers, not to save tokens.</p>
 </section>
@@ -260,7 +265,15 @@ loans_api/store.py:32:def save_return(loan_id, late, note=None):</code></pre>
 <section class="already" id="already">
   <div class="grid">
     <h2 class="say">Does this code exist already?</h2>
-    <p>An agent that does not know your code may write a function a second time, or add a table that nobody needed. Argus shows you what is there.</p>
+    <p>An agent that does not know your code may write a function a second time, or add a table that nobody needed. Argus tells Codex what is there, and shows it to you.</p>
+  </div>
+  <div class="beside beside--first">
+    <figure class="told"><figcaption>What Codex reads after “Save a note with a return”</figcaption><pre tabindex="0" role="group" aria-label="The part of the added text that says what is there already"><code>{% include argus/there.txt %}</code></pre></figure>
+    <div>
+      <h3>First, what is there</h3>
+      <p>The table <code>returns</code> has a column for the note already, and <code>save_return</code> can write it. Codex gets both before it changes anything.</p>
+      <p>A request for a new table gets the tables with the closest names, and one for a new component gets the shared ones, with the number of files that use each. Names can be close by chance, and a table with quite another name is not found.</p>
+    </div>
   </div>
   <div class="twin">
     <figure><figcaption>website/src/days.ts:4-9</figcaption><pre tabindex="0" role="group" aria-label="The function formatDay"><code>export function <mark>formatDay</mark>(day: string): string {
@@ -287,7 +300,7 @@ loans_api/store.py:32:def save_return(loan_id, late, note=None):</code></pre>
       <p>From migrations, schema files and model classes. Argus does not open your database. It also shows pgvector columns, and the labels of Neo4j, Kuzu and LadybugDB.</p>
     </div>
   </div>
-  <p class="when"><b>When do you and Codex hear of a copy?</b> Argus sends matching code and tables with your request, before the first change. You can look at the tables any time, in the app or with <code>argus schema</code>, and at copied code with <code>argus same --all</code>. A review compares new code with the closest old code. Argus can also tell Codex right after it has written a second copy. At the moment it only counts how often it would do that. You can switch it on in the app, under Savings.</p>
+  <p class="when"><b>When do you and Codex hear of it?</b> With your request, before the first change: the closest tables, the shared components and the code that fits your words. You can look at the tables any time, in the app or with <code>argus schema</code>, and at copied code with <code>argus same --all</code>. A review compares new code with the closest old code. Argus can also tell Codex right after it has written a second copy. At the moment it only counts how often it would do that. You can switch it on in the app, under Savings.</p>
   <div class="beside beside--turned">
     <figure class="pic">{% include argus/shot.html name="flame" late=true w="1344" h="594" alt="A flame graph in Argus, recorded for 4.1 seconds. Blue bars are functions of the project: rankTitles, score, closestWord, splitWords and distance." %}</figure>
     <div>
@@ -351,11 +364,11 @@ argus: output of `cargo` reduced to its result. Running the same command again b
     <figure>
       <figcaption>Five requests of another conversation, in characters</figcaption>
       <ol class="cache">
-        <li><i class="is-new" style="width:90.9%"></i><span>72,500 new</span></li>
-        <li><i style="width:90.9%"></i><i class="is-new" style="width:2.2%"></i><span>1,781 new</span></li>
-        <li><i style="width:93.1%"></i><i class="is-new" style="width:1.4%"></i><span>1,111 new</span></li>
-        <li><i style="width:94.5%"></i><i class="is-new" style="width:2.6%"></i><span>2,101 new</span></li>
-        <li><i style="width:97.1%"></i><i class="is-new" style="width:2.9%"></i><span>2,289 new</span></li>
+        <li><i class="is-new" style="width:90.8%"></i><span>71,875 new</span></li>
+        <li><i style="width:90.8%"></i><i class="is-new" style="width:2.2%"></i><span>1,779 new</span></li>
+        <li><i style="width:93.1%"></i><i class="is-new" style="width:1.4%"></i><span>1,109 new</span></li>
+        <li><i style="width:94.5%"></i><i class="is-new" style="width:2.7%"></i><span>2,099 new</span></li>
+        <li><i style="width:97.1%"></i><i class="is-new" style="width:2.9%"></i><span>2,287 new</span></li>
       </ol>
       <p class="small">Grey: the same as in the request before.</p>
     </figure>
@@ -371,7 +384,7 @@ argus: output of `cargo` reduced to its result. Running the same command again b
   <dl>
     <div><dt>Codex stores</dt><dd>Decisions, conventions and findings. Tell it to remember one. The Reviewer and Claude can do it too.</dd></div>
     <div><dt>Argus stores</dt><dd>Commits with the files they changed, the work done on issues, and finished reviews.</dd></div>
-    <div><dt>It comes back</dt><dd>Argus adds it to a request about the same code, to the text for an issue and to a review.</dd></div>
+    <div><dt>It comes back</dt><dd>Argus adds it to a request that shares words or code with it, to the text for an issue and to a review. In a request, up to half of the room goes first to facts, decisions and conventions, then to commits.</dd></div>
     <div><dt>It changes</dt><dd>A new fact about the same thing can replace the old one, which is kept and marked as closed. You can read decisions and conventions as Markdown files.</dd></div>
   </dl>
 </section>
@@ -418,7 +431,7 @@ argus: output of `cargo` reduced to its result. Running the same command again b
     </div>
     <div class="tab tab--small" data-part="7">
       <div><h3>The eye in the menu bar</h3><p>One click shows which chat waits for you, your latest projects, and what Argus left out or added in today’s sessions. The engine keeps running when you close the window.</p><p>There are no macOS notifications yet. The dots in the app show what waits for you.</p></div>
-      <figure class="pic">{% include argus/shot.html name="panel" late=true w="720" h="760" alt="The small panel under the menu bar: the engine runs, 17K tokens were added in today’s sessions, and one chat waits for you." %}</figure>
+      <figure class="pic">{% include argus/shot.html name="panel" late=true w="720" h="760" alt="The small panel under the menu bar: the engine runs, 13K tokens were added in today’s sessions, and one chat waits for you." %}</figure>
     </div>
   </div>
   <p class="small">The real app, with the small city library as its project. No real model was used here: a small test program gave the answers.</p>

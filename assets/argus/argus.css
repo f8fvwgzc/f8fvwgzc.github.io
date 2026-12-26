@@ -237,9 +237,9 @@ summary::-webkit-details-marker{display:none}
 .graph{padding-top:160px}
 .terms{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start;margin-top:48px}
 figcaption{font-size:13px;color:var(--dim)}
-.terms figcaption,.twin figcaption,.cutdown figcaption{margin-bottom:8px}
-.terms pre,.twin pre,.cutdown pre{padding:16px 20px;border:1px solid var(--line);border-radius:10px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
-.terms figure+figure pre{border-color:transparent;background:var(--added)}
+.terms figcaption,.twin figcaption,.cutdown figcaption,.told figcaption{margin-bottom:8px}
+.terms pre,.twin pre,.cutdown pre,.told pre{padding:16px 20px;border:1px solid var(--line);border-radius:10px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.terms figure+figure pre,.told pre{border-color:transparent;background:var(--added)}
 .terms figure>p{margin-top:14px;color:var(--dim)}
 .graph>.small{margin-top:14px}
 .asks__head{margin-top:88px}
@@ -303,6 +303,8 @@ figcaption{font-size:13px;color:var(--dim)}
 .beside p+p{margin-top:12px}
 .beside{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:24px 40px;align-items:center;margin-top:88px}
 .beside--turned{grid-template-columns:minmax(0,4fr) minmax(0,8fr);margin-top:72px}
+.beside--first{align-items:start;margin-top:48px}
+.told mark{background:var(--page);box-shadow:0 0 0 3px var(--page)}
 .beside--turned .pic{order:1}
 .pic{overflow:hidden;border-radius:12px;box-shadow:0 0 0 1px var(--line),var(--shadow)}
 .pic img{width:100%;height:auto}
@@ -492,6 +494,7 @@ ol.steps b{display:block;color:var(--ink)}
   .three,.sure{grid-template-columns:1fr;gap:28px}
   .twin figure,.twin>div{grid-column:1/-1}
   .beside,.beside--turned{grid-template-columns:1fr;margin-top:64px}
+  .beside--first{margin-top:40px}
   .beside--turned .pic{order:0}
   .bars__say,.bar,.long__say,.long figure{grid-column:1/-1}
   .memory dl{grid-template-columns:repeat(2,minmax(0,1fr))}

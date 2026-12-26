@@ -48,8 +48,9 @@
 <li><b>Read a change</b><span class="st st--on">On</span><p>Line by line against the main branch. Mark the files you have read.</p></li>
 <li><b>Commit, push, pull request</b><span class="st st--you">Your step</span><p>Each on your click. A commit takes every changed file of the folder. Argus never merges and never forces a push.</p></li>
 </ul></details>
-<details open><summary>Your request <span>9</span></summary><ul>
-<li><b>Code added to your message</b><span class="st st--on">On</span><p>Where to start, what it uses, who uses it, the tests to run. At most 1,500 tokens of code.</p></li>
+<details open><summary>Your request <span>10</span></summary><ul>
+<li><b>Code added to your message</b><span class="st st--on">On</span><p>What a change affects, where to start, who uses it, the tests to run. At most 1,500 tokens of code.</p></li>
+<li><b>The way between two things</b><span class="st st--on">On</span><p>Name two functions as code, such as <code>return_loan</code>, and the request gets the path from one to the other, if the graph knows one.</p></li>
 <li><b>Templates for 26 kinds of request</b><span class="st st--on">On</span><p>A bug, a review, a test, a commit: how to work, what to check, what to report. The kind is told from English words; other requests get the general one.</p></li>
 <li><b>Templates of your own</b><span class="st st--you">Your step</span><p>A file with a few keywords in its first line, and <code>{request}</code> where your words go.</p></li>
 <li><b>Rules you state are repeated</b><span class="st st--on">On</span><p>“Don’t touch the API” in your first paragraph is repeated under its own heading.</p></li>
@@ -59,9 +60,10 @@
 <li><b>The next template is short</b><span class="st st--on">On</span><p>A second request of the same kind only points back to the first one. The general template is sent whole each time.</p></li>
 <li><b>Prompts</b><span class="st st--on">On</span><p>Your last 100 requests since Argus started: as you typed them, and in their template. The added code is not shown there.</p></li>
 </ul></details>
-<details open><summary>Memory <span>6</span></summary><ul>
+<details open><summary>Memory <span>7</span></summary><ul>
 <li><b>Facts</b><span class="st st--on">On</span><p>Decisions, conventions and findings. Codex, Claude or the Reviewer stores them; Argus needs no model to find them.</p></li>
 <li><b>Commits</b><span class="st st--on">On</span><p>First the newest 200, then each new one, linked to the files it changed.</p></li>
+<li><b>Decisions before commits</b><span class="st st--on">On</span><p>In a request, facts, decisions and conventions get up to half of the room for memories first.</p></li>
 <li><b>A new fact can close the old one</b><span class="st st--on">On</span><p>When both have the same key, such as <code>auth.token-expiry</code>. The old one is kept as closed.</p></li>
 <li><b>Pages you can read</b><span class="st st--on">On</span><p>Decisions, conventions and components as Markdown files, in <code>~/.argus/graphs</code>.</p></li>
 <li><b>One memory for all worktrees</b><span class="st st--on">On</span><p>A fact learned in a worktree names its branch.</p></li>
@@ -91,22 +93,30 @@
 </ul></details>
 </div></section>
 <section class="all__part"><h3>Code graph</h3><div>
-<details open><summary>The graph <span>10</span></summary><ul>
+<details open><summary>The graph <span>16</span></summary><ul>
 <li><b>Reads a project by itself</b><span class="st st--on">On</span><p>A git repository is read when Codex first works in it. You can also add a folder.</p></li>
 <li><b>Functions, types, calls, tests</b><span class="st st--on">On</span><p>Read by a parser, in 36 languages.</p></li>
-<li><b>Routes, requests, tables, queues</b><span class="st st--on">On</span><p>In eight languages, with many common frameworks. Of Django it reads the tables, not the routes.</p></li>
+<li><b>Components</b><span class="st st--on">On</span><p>Of React, Vue, Svelte and Astro, with the places that use them. Also those made with <code>forwardRef</code>, <code>memo</code> or <code>styled</code>.</p></li>
+<li><b>Constants and stores</b><span class="st st--on">On</span><p>Constants that other files import, and the functions in a store of zustand, Pinia or Redux Toolkit.</p></li>
+<li><b>Follows imports as your project does</b><span class="st st--on">On</span><p>The short paths in <code>tsconfig.json</code>, the packages of a workspace, files that hand a name on, and second names.</p></li>
+<li><b>Routes, requests, tables, queues</b><span class="st st--on">On</span><p>In eight languages, with common frameworks such as Express, NestJS, Next.js, FastAPI, Django and Spring. A route has its whole path.</p></li>
+<li><b>Requests through your own client</b><span class="st st--on">On</span><p>Also when the client or the address is in another file. A link by an address is always a maybe.</p></li>
 <li><b>Links between services</b><span class="st st--on">On</span><p>From a web page to the route, the function, the queue and the table.</p></li>
 <li><b>Documents</b><span class="st st--on">On</span><p>Headings, keys and ids of Markdown, HTML, CSS, SQL, Prisma, Cypher, YAML, TOML and JSON.</p></li>
 <li><b><code>WHY:</code> and <code>TODO:</code> comments</b><span class="st st--on">On</span><p>They stay with their function, and the model reads them with it.</p></li>
-<li><b>Follows your changes</b><span class="st st--on">On</span><p>Only files that changed are read again, before an answer.</p></li>
+<li><b>Follows your changes</b><span class="st st--on">On</span><p>Only files that changed are read again, before an answer. Source is cut at the lines that a file has at that moment.</p></li>
+<li><b>Secrets in settings stay out</b><span class="st st--on">On</span><p>Passwords, keys and tokens in configuration files are not shown in an answer. Argus goes by names and shapes, so it can miss one.</p></li>
+<li><b>Your own code comes first</b><span class="st st--on">On</span><p>Generated, copied and minified files come after it.</p></li>
 <li><b>A graph for each worktree</b><span class="st st--on">On</span><p>Two versions of the code do not mix.</p></li>
 <li><b>Several repositories</b><span class="st st--you">Your step</span><p>A folder that holds several of them can be one graph, with the links between them.</p></li>
 <li><b>Folders</b><span class="st st--on">On</span><p>Shows the state of each graph. It also names folders, such as build output, that fill every search.</p></li>
 </ul></details>
-<details open><summary>Ask it <span>7</span></summary><ul>
-<li><b>Ask the code</b><span class="st st--on">On</span><p>Fourteen kinds of question in plain English, with ⌘K or <code>argus ask</code>.</p></li>
-<li><b>Ten tools for agents</b><span class="st st--on">On</span><p>Codex can search, trace and check a change in the graph by itself. Over MCP, also for other agents.</p></li>
-<li><b><code>argus impact</code></b><span class="st st--you">After <code>argus index</code></span><p>What a change reaches: code, tests, endpoints and tables.</p></li>
+<details open><summary>Ask it <span>9</span></summary><ul>
+<li><b>Ask the code</b><span class="st st--on">On</span><p>Fourteen kinds of question in plain English, with ⌘K or <code>argus ask</code>. A mistyped name gets the ones that are close.</p></li>
+<li><b>Ten tools for agents</b><span class="st st--on">On</span><p>Codex can search, trace and check a change in the graph by itself. Each hit says who uses it. Over MCP, also for other agents.</p></li>
+<li><b>A field or a column</b><span class="st st--on">On</span><p>“where is dueDay defined” names the type or the table that has it.</p></li>
+<li><b>Another name of the same thing</b><span class="st st--on">On</span><p>After <code>export { BaseButton as Button }</code>, the answer about <code>Button</code> is the one about <code>BaseButton</code>, and says so.</p></li>
+<li><b><code>argus impact</code></b><span class="st st--you">After <code>argus index</code></span><p>What a change reaches: code, tests, endpoints and tables. For a class, the users of its methods count too.</p></li>
 <li><b><code>argus trace</code> and <code>deps</code></b><span class="st st--you">After <code>argus index</code></span><p>What a function calls, what calls it, and what it is linked to.</p></li>
 <li><b><code>argus arch</code>, <code>map</code>, <code>overview</code></b><span class="st st--you">After <code>argus index</code></span><p>Services, endpoints, queues and tables, and the functions that most code depends on.</p></li>
 <li><b><code>argus search</code> and <code>pack</code></b><span class="st st--you">After <code>argus index</code></span><p>Functions by a part of their name, and the code to read first for a task.</p></li>
@@ -118,12 +128,15 @@
 </ul></details>
 </div></section>
 <section class="all__part"><h3>Ontology</h3><div>
-<details open><summary>What follows <span>3</span></summary><ul>
+<details open><summary>What follows <span>5</span></summary><ul>
 <li><b>15 kinds of links, five rules</b><span class="st st--on">On</span><p>What is linked, and what follows: covers, reaches, affects, depends on, flows to.</p></li>
-<li><b>Certain, maybe, unknown</b><span class="st st--on">On</span><p>Each answer says how sure it is, and why.</p></li>
+<li><b>Certain, maybe, unknown</b><span class="st st--on">On</span><p>Each answer says how sure it is, and what a guess rests on: a name, a base type, a path, or a route that was not all read.</p></li>
+<li><b>Calls through an interface</b><span class="st st--on">On</span><p><code>provider.refund()</code> may run the <code>refund</code> of each class that has one. In Python, TypeScript, Java, Kotlin and C# the answer names them.</p></li>
+<li><b>Fixtures</b><span class="st st--on">On</span><p>With pytest, a test also covers what its fixtures call.</p></li>
 <li><b>The steps of an answer</b><span class="st st--on">On</span><p>A click on a row shows each link it follows from, with file and line.</p></li>
 </ul></details>
-<details open><summary>What is there already <span>5</span></summary><ul>
+<details open><summary>What is there already <span>6</span></summary><ul>
+<li><b>“Already there”</b><span class="st st--on">On</span><p>A request for a new table or component gets the closest tables and the shared components, before Codex writes one more.</p></li>
 <li><b>Tables</b><span class="st st--on">On</span><p>Columns, keys, and who reads and writes each table, from migrations, schema files and classes. Also as a diagram, and with <code>argus schema</code>.</p></li>
 <li><b>pgvector and graph databases</b><span class="st st--on">On</span><p>Vector columns with their indexes, and the labels and links of Neo4j, Kuzu and LadybugDB.</p></li>
 <li><b><code>argus same</code></b><span class="st st--you">Your step</span><p>Functions that repeat another one, in the files you changed or, with <code>--all</code>, in the whole project.</p></li>

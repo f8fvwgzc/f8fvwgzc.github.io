@@ -1,11 +1,11 @@
 <b>argus ask "what breaks if save_return changes"</b>
 
-A change of `save_return` affects at least 1 place in the code, 1 test, 1 endpoint and 1 table or queue. It may also affect 3 places in the code and 1 endpoint, matched by name only.
+A change of `save_return` affects at least 1 place in the code, 1 test, 1 endpoint and 1 table or queue. It may also affect 3 places in the code and 1 endpoint, matched by path only.
 
 Depends on it directly (certain)
   return_loan calls save_return  loans_api/routes.py:25
 
-Depends on it further away, matched by name only (maybe)
+Depends on it further away, matched by path only (maybe)
   returnLoan is affected in 3 steps, through POST /loans/return  website/src/loansClient.ts:11
   returnBookHandler is affected in 4 steps, through returnLoan  website/src/bookPage.ts:17
   website/src/bookPage.ts is affected in 5 steps, through returnBookHandler  website/src/bookPage.ts:1
@@ -13,7 +13,7 @@ Depends on it further away, matched by name only (maybe)
 Endpoints (certain)
   POST /loans/return is affected in 2 steps, through return_loan  loans_api/routes.py:20
 
-Endpoints, matched by name only (maybe)
+Endpoints, matched by path only (maybe)
   POST /books/{}/return is affected in 5 steps, through returnBookHandler  website/src/bookPage.ts:25
 
 Tables and queues (certain)
@@ -22,4 +22,4 @@ Tables and queues (certain)
 Tests to run (certain)
   test_return_loan is affected in 2 steps, through return_loan  loans_api/tests/test_routes.py:5
 
-commit 3ebfa9760e2d; 28 files
+commit 4fcc5d55f878; 29 files
