@@ -96,7 +96,7 @@ image:
   </div>
   <p class="sr" role="status" id="said"></p>
   <div class="panel" data-line="0"></div>
-  <p class="small map__note">A small city library, written for this page: 29 files, nearly all in Python, TypeScript and SQL.<span class="wide"> The map shows the main part of its graph, as Argus 0.5.4 built it. A circle is a function, a small square is a type, a box is a web route or a table, the pill is a queue, and a check mark is a test.</span></p>
+  <p class="small map__note">A small city library, written for this page: 29 files, nearly all in Python, TypeScript and SQL.<span class="wide"> The map shows the main part of its graph, as Argus 0.5.5 built it. A circle is a function, a small square is a type, a box is a web route or a table, the pill is a queue, and a check mark is a test.</span></p>
 </section>
 
 <section class="harness" id="harness">
@@ -166,7 +166,7 @@ loans_api/tests/test_routes.py: test_return_loan 5-8</pre><p><b>Who uses it, and
     <div><h3>It does not always find a place</h3><p>“Charge a fee when a book is lost” got no code: the words did not lead Argus to a place. Then Codex searches as it always does, or asks the graph itself. How often this happens in daily work is not measured.</p></div>
     <div><h3>What is added has a limit</h3><p>The added text stays in the conversation, so it goes out again with every later request. A first message gets at most 1,500 tokens of code and 300 of memory, a later one at most 600 in all. After about 3,000 tokens, later messages get no more code until Codex sums up the conversation. The brief of an issue can be longer.</p></div>
   </div>
-  <p class="small">Recorded with Argus 0.5.4 and Codex 0.180.0. No real model was used here: a small test program gave the answers. Argus also sent one more line of 256 characters, which it is still testing.</p>
+  <p class="small">Recorded with Argus 0.5.5 and Codex 0.180.0. No real model was used here: a small test program gave the answers.</p>
 
   <div class="words">
     <h3>What else happens to your words</h3>
@@ -364,8 +364,8 @@ argus: output of `cargo` reduced to its result. Running the same command again b
     <figure>
       <figcaption>Five requests of another conversation, in characters</figcaption>
       <ol class="cache">
-        <li><i class="is-new" style="width:90.8%"></i><span>71,610 new</span></li>
-        <li><i style="width:90.8%"></i><i class="is-new" style="width:2.3%"></i><span>1,778 new</span></li>
+        <li><i class="is-new" style="width:90.7%"></i><span>71,273 new</span></li>
+        <li><i style="width:90.7%"></i><i class="is-new" style="width:2.3%"></i><span>1,779 new</span></li>
         <li><i style="width:93.0%"></i><i class="is-new" style="width:1.4%"></i><span>1,109 new</span></li>
         <li><i style="width:94.4%"></i><i class="is-new" style="width:2.7%"></i><span>2,099 new</span></li>
         <li><i style="width:97.1%"></i><i class="is-new" style="width:2.9%"></i><span>2,287 new</span></li>
