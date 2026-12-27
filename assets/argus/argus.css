@@ -152,7 +152,7 @@ h1{grid-column:1/8}
 .map:has([value="1"]:checked) .panel[data-line="1"],.map:has([value="2"]:checked) .panel[data-line="2"],.map:has([value="3"]:checked) .panel[data-line="3"],.map:has([value="4"]:checked) .panel[data-line="4"],.map:not(:has([name=line]:checked)) .panel[data-line="0"]{display:grid}
 .panel h2:not(.say){font-size:22px;line-height:1.25}
 .panel h2 code{overflow-wrap:anywhere}
-.panel h2+p{max-width:44ch;margin-top:8px}
+.panel h2~p{max-width:44ch;margin-top:8px}
 .panel h3{margin-bottom:4px;font-size:13px;color:var(--dim)}
 .panel ul+h3{margin-top:14px}
 .panel p{color:var(--dim)}
@@ -522,7 +522,7 @@ ol.steps b{display:block;color:var(--ink)}
   .under pre{padding-inline:14px;font-size:12px}
   .proof{padding:24px 20px;font-size:16px}
   .asks .g li{display:block}
-  .asks .g li code{display:block;max-width:none}
+  .asks .g li code{display:block;max-width:none;white-space:normal}
   .asks details:not([open]) .asks__a{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .bar th,.bar td{font-size:14px}
   .bar tbody th{width:44%}
