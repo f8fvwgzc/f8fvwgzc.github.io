@@ -89,5 +89,5 @@ commit 4fcc5d55f878
 ## From project memory (decisions, conventions, recent commits)
 - [experience] Commit 22f2c22 on 2026-12-09: Take a book back (changed db/migrations/003_returns.sql, loans_api/app.py, loans_api/events.py, loans_api/routes.py, loans_api/store.py, loans_api/tests/test_routes.py, website/src/bookPage.ts, website/src/loansClient.ts and 1 more) (commit:22f2c225d650; 2026-12-09)
 - [experience] Commit e1cd727 on 2026-11-30: Libraries, books and readers (changed README.md, db/migrations/001_books_and_readers.sql, website/package.json, website/src/books.ts, website/src/days.ts) (commit:e1cd7274d4e9; 2026-11-30)
-- [decision] A returned book goes back to its own library, unless a reader waits for it. (returns.library; 2026-12-27)
+- [decision] A returned book goes back to its own library, unless a reader waits for it. (returns.library; 2026-12-28)
 &lt;/argus_context&gt;

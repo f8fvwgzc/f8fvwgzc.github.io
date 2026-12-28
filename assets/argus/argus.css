@@ -434,6 +434,7 @@ ol.steps b{display:block;color:var(--ink)}
 .ask__in>div{break-inside:avoid;padding-bottom:26px}
 .ask__in p{color:var(--dim)}
 .ask__in h3{margin-bottom:2px}
+@media(max-width:779px){.ask__in{columns:1}}
 .cmd{margin:12px 0}
 .cmd pre{padding:14px 16px;border-radius:8px;background:var(--band);overflow-x:auto}
 .copy{display:block;height:44px;padding:0;border:0;background:none;color:var(--accent);font-size:13px}
