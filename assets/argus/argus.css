@@ -357,7 +357,7 @@ figcaption{font-size:13px;color:var(--dim)}
 .tabs label:has(:checked)::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--accent)}
 .tabs label:has(:focus-visible){outline-offset:-3px}
 .tab{display:none;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:32px;align-items:start;margin-top:32px}
-.tabs:has([value="1"]:checked) [data-part="1"],.tabs:has([value="2"]:checked) [data-part="2"],.tabs:has([value="3"]:checked) [data-part="3"],.tabs:has([value="4"]:checked) [data-part="4"],.tabs:has([value="5"]:checked) [data-part="5"],.tabs:has([value="6"]:checked) [data-part="6"],.tabs:has([value="7"]:checked) [data-part="7"],.tabs:has([value="8"]:checked) [data-part="8"],.tabs:has([value="9"]:checked) [data-part="9"],.tabs:has([value="10"]:checked) [data-part="10"],.tabs:has([value="11"]:checked) [data-part="11"]{display:grid}
+.tabs:has([value="1"]:checked) [data-part="1"],.tabs:has([value="2"]:checked) [data-part="2"],.tabs:has([value="3"]:checked) [data-part="3"],.tabs:has([value="4"]:checked) [data-part="4"],.tabs:has([value="5"]:checked) [data-part="5"],.tabs:has([value="6"]:checked) [data-part="6"],.tabs:has([value="7"]:checked) [data-part="7"],.tabs:has([value="8"]:checked) [data-part="8"],.tabs:has([value="9"]:checked) [data-part="9"],.tabs:has([value="10"]:checked) [data-part="10"],.tabs:has([value="11"]:checked) [data-part="11"],.tabs:has([value="12"]:checked) [data-part="12"]{display:grid}
 .tab h3{font-size:22px;font-weight:500;line-height:1.25;letter-spacing:-.015em}
 .tab p{margin-top:12px;color:var(--dim)}
 .tab--small .pic{justify-self:center;width:min(360px,100%)}
