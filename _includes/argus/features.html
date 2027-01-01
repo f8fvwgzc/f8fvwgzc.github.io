@@ -62,8 +62,9 @@
 <li><b>Post to GitHub</b><span class="st st--you">Your step</span><p>You see the exact text first.</p></li>
 <li><b>A limit for each review</b><span class="st st--you">Needs an API key</span><p>2,000,000 tokens by default. You can change it.</p></li>
 </ul></details>
-<details open><summary>Projects and git <span>9</span></summary><ul>
-<li><b>A project from a folder</b><span class="st st--you">Your step</span><p>“New project” makes a project of a git repository or of a plain folder. Argus writes nothing into the folder. A plain folder has a board and chats, but work on an issue needs a git repository.</p></li>
+<details open><summary>Projects and git <span>10</span></summary><ul>
+<li><b>A project from a folder</b><span class="st st--you">Your step</span><p>“New project” makes a project of a git repository or of a plain folder. Argus writes nothing into the folder unless you ask it to. A plain folder has a board, plans and chats. Only the work on an issue needs a git repository.</p></li>
+<li><b>The repository of an issue is found</b><span class="st st--you">Your step</span><p>The page of an issue names the repository and the branch that its work will use, and sees a repository that you made in Terminal. While there is none, Argus makes the folder one after your click, with a first commit that leaves out files that look like keys. Or you choose another folder.</p></li>
 <li><b>Services of a monorepo</b><span class="st st--on">On</span><p>Argus finds the folders that a repository is made of, from <code>package.json</code>, <code>pnpm-workspace.yaml</code>, <code>go.work</code> and <code>Cargo.toml</code>, or from folders with a manifest. You can change the list, and narrow the board, the sessions and the live view to one service.</p></li>
 <li><b>An issue for one service</b><span class="st st--you">Your step</span><p>The model is told which folder of the project the issue is about. The work still starts at the top folder of the issue’s worktree.</p></li>
 <li><b>Every Codex session</b><span class="st st--on">On</span><p>From a terminal, an editor, the Codex app and Argus, by day, under Conversations. Open one and read it.</p></li>
