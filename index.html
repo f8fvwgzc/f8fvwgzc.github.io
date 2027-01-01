@@ -472,12 +472,13 @@ argus: output of `cargo` reduced to its result. Running the same command again b
     <thead><tr><td><span class="sr">Connection</span></td><th scope="col">You need</th><th scope="col">Chat</th><th scope="col">Ask and plan</th><th scope="col">Change files</th><th scope="col">Review code</th></tr></thead>
     <tbody>
       <tr><th scope="row">Codex</th><td>The Codex command-line tool 0.160.0 or later, signed in on this Mac</td><td data-k="Chat" class="yes">Yes</td><td data-k="Ask and plan" class="yes">Yes</td><td data-k="Change files" class="yes">Yes</td><td data-k="Review code">No</td></tr>
+      <tr><th scope="row">A model on this Mac</th><td>Codex as above, and an open-weight model that is installed on this Mac</td><td data-k="Chat" class="yes">Yes</td><td data-k="Ask and plan" class="yes">Yes</td><td data-k="Change files" class="yes">Yes</td><td data-k="Review code">No</td></tr>
       <tr><th scope="row">Claude</th><td>The Claude Code command-line tool, signed in on this Mac</td><td data-k="Chat">No</td><td data-k="Ask and plan" class="yes">Yes</td><td data-k="Change files" class="yes">Yes</td><td data-k="Review code">No</td></tr>
       <tr><th scope="row">OpenAI API</th><td>Your API key</td><td data-k="Chat">No</td><td data-k="Ask and plan" class="yes">Yes</td><td data-k="Change files" class="yes">Yes, with Argus’s own agent</td><td data-k="Review code" class="yes">Yes</td></tr>
       <tr><th scope="row">Anthropic API</th><td>Your API key</td><td data-k="Chat">No</td><td data-k="Ask and plan" class="yes">Yes</td><td data-k="Change files" class="yes">Yes, with Argus’s own agent</td><td data-k="Review code" class="yes">Yes</td></tr>
     </tbody>
   </table>
-  <p class="models__note">The templates, the automatic shortening of output and the cache check work only with Codex. Claude Code sends its requests straight to Anthropic, not through Argus. The two APIs have not been tried with a real key yet: small test programs answered in the place of OpenAI and Anthropic. An API is paid for what it is used for. So when one of its models is only your default, Codex or Claude does the work on issues as long as one of them is connected.</p>
+  <p class="models__note">The templates, the automatic shortening of output and the cache check work only with Codex. Claude Code sends its requests straight to Anthropic, not through Argus. A model on this Mac is much weaker at coding than the large ones: it is good for questions and small changes. We have tried it with the real Codex and with llama.blood, a small model server that Argus can fetch, but with a tiny made-up model, not with a real one. The two APIs have not been tried with a real key yet: small test programs answered in the place of OpenAI and Anthropic. An API is paid for what it is used for. So when one of its models is only your default, Codex or Claude does the work on issues as long as one of them is connected.</p>
 </section>
 
 <section class="all" id="features">
@@ -506,6 +507,7 @@ argus: output of `cargo` reduced to its result. Running the same command again b
         <li><b>Your issues with their conversations, your reviews, the requests you typed, the code that was added to them, and the profiles you import.</b> In <code>~/.argus</code> too.</li>
         <li><b>The worktrees of issues and chats, and the folders for the branches of a workspace, with your code.</b> In <code>~/.argus/worktrees</code>, until you delete them.</li>
         <li><b>Your workspaces: the chat, the members, the repositories, the branches, the runs of your agent and the key of this computer.</b> In <code>~/.argus</code> too. The key is in a file that only your user account can read, and it is never sent. What you sent to a member stays on that member’s computer. The commits of a workspace’s branches are also in the git data of your clones, and stay there when you leave.</li>
+        <li><b>What a model on this Mac has read, in the form of numbers, at most 8 GB, and the model files that Argus fetched for you.</b> In <code>~/.argus</code>. You can delete them at any time.</li>
         <li><b>The full text of long outputs that were cut, for about two days, or longer while the conversation goes on.</b> In a folder under <code>/tmp</code> that only your user account can read.</li>
         <li><b>Your chats with Codex.</b> Codex keeps them in <code>~/.codex</code>. When Codex or Claude works on an issue or for a workspace, it also keeps its own copy, in <code>~/.codex</code> or <code>~/.claude</code>. When one of them rewrites a task of a plan for you, that leaves a session there too, and Argus does not remove it. Pictures you paste are in <code class="wraps">~/Library/Caches/io.github.f8fvwgzc.argus</code>.</li>
         <li><b>Your API keys.</b> In a file that only your user account can read. It is not encrypted. A key goes only to the provider it belongs to, or to another address if you set one.</li>
@@ -563,6 +565,7 @@ argus: output of `cargo` reduced to its result. Running the same command again b
       <ul>
         <li>A Mac with Apple silicon and macOS&nbsp;13.3 or later</li>
         <li>For chats: the Codex command-line tool, 0.160.0 or later, signed in</li>
+        <li>For a model on this Mac: also a model of Docker, Hugging Face, Ollama, LM Studio or llama.cpp, or 2.5 GB to download one, and 16 GB of memory. llama.blood needs macOS&nbsp;15 or later</li>
         <li>To work on issues: Codex or Claude, signed in, and a git repository with at least one commit. Argus can make your folder one</li>
         <li>For a workspace: computers on one Wi-Fi, LAN or VPN. At least one of them has a clone of the repositories. Agents of members without a clone need Argus 0.9.1 on both computers, and 0.10.0 to run tests there. For your agent: Codex 0.180.0 or Claude Code 2.1.302, or later, signed in, or an API key</li>
         <li>To review code, and for Argus’s own agent: an OpenAI or Anthropic API key</li>
@@ -576,7 +579,7 @@ argus: output of `cargo` reduced to its result. Running the same command again b
 <section class="ask" id="questions">
   <h2>Questions</h2>
   <div class="ask__in">
-    <div><h3>What does it cost?</h3><p>Nothing. Argus is open source under the MIT license. You pay OpenAI or Anthropic for the models you use. In a workspace, each owner pays for the runs of their own agent, also when a teammate asked for them.</p></div>
+    <div><h3>What does it cost?</h3><p>Nothing. Argus is open source under the MIT license. You pay OpenAI or Anthropic for their models that you use. A model on your Mac needs only its memory and its power. In a workspace, each owner pays for the runs of their own agent, also when a teammate asked for them.</p></div>
     <div><h3>Does Codex work better with Argus?</h3><p>We have not measured that. This page shows what Codex gets, not that its answers get better. With <code>argus ab</code> you can run your own tasks with Argus off and on, each checked by a command of yours. It uses tokens.</p></div>
     <div><h3>Does it save tokens?</h3><p>We do not promise that. Argus takes text out of long outputs and adds code to your requests. “Tokens saved” is a number that Argus counts itself from both, and it can also say “Tokens added”. It is not a measured saving.</p></div>
     <div><h3>When do you not need Argus?</h3><p>If the project is small enough to read, a search finds the same places. And if you do not use Codex, the templates, the automatic shortening of output and the cache check have nothing to work on.</p></div>

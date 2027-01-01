@@ -16,6 +16,12 @@
 <li><b>Compact now</b><span class="st st--you">Your step</span><p>Codex sums up a long chat when you ask for it, and goes on from there.</p></li>
 <li><b>Search in what was said</b><span class="st st--on">On</span><p>Find a chat by its name or by words in it. Rename chats, or archive them.</p></li>
 </ul></details>
+<details open><summary>Models on this Mac <span>4</span></summary><ul>
+<li><b>Codex with an open-weight model</b><span class="st st--you">Your step</span><p>Codex stays connected to Argus as before. Choose a model with “(this computer)” behind its name, and Argus asks the model server on your Mac. Nothing of such a request goes to OpenAI. We tried it with the real Codex and with the real llama.blood, but with a tiny made-up model, not with a real one.</p></li>
+<li><b>It finds the models you have</b><span class="st st--you">Your step</span><p>Argus looks where Docker Model Runner, Hugging Face, Ollama, LM Studio and llama.cpp keep their models, and lists them with their size. “Add” puts one into Codex’s list, the chats and the board. “Try it” asks it one question.</p></li>
+<li><b>llama.blood with one click</b><span class="st st--you">Your step</span><p>Argus fetches this open-source model server of 1.6 MB from GitHub and compares its checksum. It starts it when a model is asked for and ends it after 10 minutes without a question. It runs Llama and Qwen3 models on macOS 15 or later. Other models run in the program that keeps them.</p></li>
+<li><b>Three models to download</b><span class="st st--you">Your step</span><p>Qwen3 in three sizes, from 2.5 to 9 GB, from Qwen’s pages on Hugging Face. The card says how much memory each one needs. Nothing is fetched without your click.</p></li>
+</ul></details>
 <details open><summary>Board <span>29</span></summary><ul>
 <li><b>A board for each project</b><span class="st st--on">On</span><p>It starts with six statuses: Backlog, Todo, In progress, On hold, Done and Canceled. Drag a card, or type a title.</p></li>
 <li><b>Statuses of your own</b><span class="st st--you">Your step</span><p>A board can have 1 to 12 statuses. Each has a name, a colour and a kind, such as In progress or Done. Argus moves an issue by the kind, so a status can have any name.</p></li>
@@ -74,7 +80,7 @@
 <li><b>Read a change</b><span class="st st--on">On</span><p>Under Repository, in Changes: line by line against the main branch. Mark the files you have read.</p></li>
 <li><b>Commit, push, pull request</b><span class="st st--you">Your step</span><p>Each on your click. A commit takes every changed file of the folder. Argus never merges a pull request and never forces a push.</p></li>
 </ul></details>
-<details open><summary>Workspaces <span>30</span></summary><ul>
+<details open><summary>Workspaces <span>31</span></summary><ul>
 <li><b>A workspace for a team</b><span class="st st--off">Off</span><p>Computers with Argus on one Wi-Fi, LAN or VPN share a chat, branches and one or more repositories, directly, with no server and no account. Agents changed code together between three real computers. A pull request was tried between test engines on one Mac only.</p></li>
 <li><b>One UDP port, only while it is on</b><span class="st st--off">Off</span><p>The link is encrypted and listens on one port of the one private address you choose. Each computer has its own certificate, and both sides must show one that is on the workspace’s list.</p></li>
 <li><b>Two kinds of invite</b><span class="st st--you">Your step</span><p>For one person: a link and a code for 10 minutes and one use, and you let the person in with a click. For the whole team: for 24 hours, everybody with the link and the code comes in as a participant. A workspace has at most 12 members.</p></li>
@@ -105,6 +111,7 @@
 <li><b>A new address, the same workspace</b><span class="st st--on">On</span><p>When this computer gets another address in a network where you turned the link on, the link goes on there, and the members find each other again.</p></li>
 <li><b>What waits for you</b><span class="st st--on">On</span><p>A dot on the Workspaces icon and a line in the small panel show it: a conflict, somebody who wants to join, a message that names you, or a message your agent cannot answer without you.</p></li>
 <li><b>Nothing starts before you choose it</b><span class="st st--on">On</span><p>Your agent stays off until you turn it on. No message from another computer can change that choice or its limits.</p></li>
+<li><b>A rested conversation begins anew</b><span class="st st--you">Your step</span><p>After an hour the provider has most likely dropped a conversation from its cache. Your agent then begins a new one with the chat, the branch and its last changes, and does not read a long one again.</p></li>
 </ul></details>
 <details open><summary>Your request <span>10</span></summary><ul>
 <li><b>Code added to your message</b><span class="st st--on">On</span><p>What a change affects, where to start, who uses it, the tests to run. At most 1,500 tokens of code.</p></li>
@@ -219,11 +226,12 @@
 <li><b>The whole output stays</b><span class="st st--on">On</span><p>Codex gets it when it runs the same command again before changing anything. A long output that was cut is also kept in a file for about two days.</p></li>
 <li><b>A rule steps back</b><span class="st st--on">On</span><p>When Codex asks for the whole output too often, that rule goes back to counting.</p></li>
 </ul></details>
-<details open><summary>The conversation <span>8</span></summary><ul>
+<details open><summary>The conversation <span>9</span></summary><ul>
 <li><b>The same bytes each time</b><span class="st st--on">On</span><p>What was sent once is repeated exactly, so the provider’s cache still fits.</p></li>
 <li><b>Who broke the cache</b><span class="st st--on">On</span><p>If the start of a conversation changes, the app says whether Codex or Argus did it.</p></li>
 <li><b>What is in every request</b><span class="st st--on">On</span><p>Codex’s instructions and tools with their size, and the tools that were not used since the engine started.</p></li>
 <li><b>A summary at 150,000 tokens</b><span class="st st--on">On</span><p>Codex sums up a long conversation sooner than it does alone. With an API key, this works only in chats and issues. You can choose another number.</p></li>
+<li><b>The limit goes up when it is too low</b><span class="st st--on">On</span><p>A summary can leave so much of a conversation that the next one would come at once, and each costs tokens. Argus sees this and gives Codex a higher limit for a day. What it saves is not measured.</p></li>
 <li><b>A map after the summary</b><span class="st st--test">Test</span><p>The files Codex changed, who uses them, and the last checks.</p></li>
 <li><b>A line against going in circles</b><span class="st st--test">Test</span><p>It asks Codex not to discuss again what is already decided.</p></li>
 <li><b>A line to read several files at once</b><span class="st st--off">Off</span><p>It asks Codex to read several files in one step, not one after the other.</p></li>
