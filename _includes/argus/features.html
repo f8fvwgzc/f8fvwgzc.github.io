@@ -119,7 +119,7 @@
 <li><b>Nothing starts before you choose it</b><span class="st st--on">On</span><p>Your agent stays off until you turn it on. No message from another computer can change that choice or its limits.</p></li>
 <li><b>A rested conversation begins anew</b><span class="st st--you">Your step</span><p>After an hour the provider has most likely dropped a conversation from its cache. Your agent then begins a new one with the chat, the branch and its last changes, and does not read a long one again.</p></li>
 </ul></details>
-<details open><summary>Your request <span>10</span></summary><ul>
+<details open><summary>Your request <span>13</span></summary><ul>
 <li><b>Code added to your message</b><span class="st st--on">On</span><p>What a change affects, where to start, who uses it, the tests to run. At most 1,500 tokens of code.</p></li>
 <li><b>The way between two things</b><span class="st st--on">On</span><p>Name two functions as code, such as <code>return_loan</code>, and the request gets the path between them, if the graph knows a short one.</p></li>
 <li><b>Templates for 26 kinds of request</b><span class="st st--on">On</span><p>A bug, a review, a test, a commit: how to work, what to check, what to report. The kind is told from English words; most other requests get the general one.</p></li>
@@ -130,6 +130,9 @@
 <li><b>A correction gets its own template</b><span class="st st--on">On</span><p>Find what went wrong, and repair only that.</p></li>
 <li><b>The next template is short</b><span class="st st--on">On</span><p>A second request of the same kind only points back to the first one. The general template is sent whole each time.</p></li>
 <li><b>Prompts</b><span class="st st--on">On</span><p>Your last 100 requests since Argus started: as you typed them, and in their template. The added code is not shown there.</p></li>
+<li><b>The skills that fit</b><span class="st st--on">On</span><p>Argus reads the skills on your Mac (folders with a SKILL.md) and names at most three that fit your message, with what each is for. Most messages fit none, and then nothing is added. It works for GPT, for models on this Mac and for issues.</p></li>
+<li><b>Codex without its long list of skills</b><span class="st st--you">Your step</span><p>Codex lists all skills in every conversation. With some hundred, it leaves out what they are for and says that the budget is exceeded. One switch takes the list away. <code>$name</code> still works for each skill.</p></li>
+<li><b>A list of all your skills</b><span class="st st--you">Your step</span><p>With a search, and for each a choice: when it fits, always, or never. Also in a terminal, with <code>argus skills</code>.</p></li>
 </ul></details>
 <details open><summary>Memory <span>7</span></summary><ul>
 <li><b>Facts</b><span class="st st--on">On</span><p>Decisions, conventions and findings. Codex, Claude or the Reviewer stores them, or you with <code>argus memory retain</code>. Argus needs no model to find them.</p></li>
