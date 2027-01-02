@@ -105,7 +105,7 @@ image:
     <div class="harness__say">
       <p>A harness is the program around a model. It runs the model and decides what the model is told. Argus also works out what a change touches, and counts the tokens. We wrote it ourselves, in Rust.</p>
       <p>It is more than a window for agents. It stands between Codex and its model, and it has a graph of your code. So it can add to what the model reads, and take out what is too long.</p>
-      <p>Argus runs Codex or Claude Code, and they edit the files. With an API key of OpenAI or Anthropic, a small agent of its own does that work. Another one, the Reviewer, reviews code.</p>
+      <p>Argus runs Codex or Claude Code, and they edit the files. With an API key of OpenAI or Anthropic, or with an open-weight model on your Mac, a small agent of its own does that work. Another one, the Reviewer, reviews code.</p>
     </div>
   </div>
   <ul class="parts">
@@ -439,7 +439,7 @@ argus: output of `cargo` reduced to its result. Running the same command again b
       <figure class="pic">{% include argus/shot.html name="branch" late=true w="2640" h="1640" alt="A branch of the sample workspace in Argus, in the repositories web and api, with a draft pull request for web. Of the buttons Together, You, Saraa’s agent and Tomo, the agent’s is chosen, and the page shows a line that the agent changed and has not sent. At the foot a line says that you changed two files, with the button Send my changes." %}</figure>
     </div>
     <div class="tab" data-part="3">
-      <div><h3>One agent of our own: the Reviewer</h3><p>It follows a change through the graph. A finding must quote the line it is about. If that line is not in the file, Argus refuses the finding. The reviews are under Projects.</p><p>It needs an API key. We have not run it with a real key yet, so nobody knows how good its findings are. The review in this picture is sample data.</p></div>
+      <div><h3>One agent of our own: the Reviewer</h3><p>It follows a change through the graph. A finding must quote the line it is about. If that line is not in the file, Argus refuses the finding. The reviews are under Projects.</p><p>It needs an API key, or an open-weight model on your Mac. We have not run it with a real one of either yet, so nobody knows how good its findings are. The review in this picture is sample data.</p></div>
       <figure class="pic">{% include argus/shot.html name="review" late=true w="2640" h="1640" alt="A review in Argus with the result Changes needed. Two open findings and a dismissed one each name a file and a line. Below them is a question to the Reviewer, with its answer." %}</figure>
     </div>
     <div class="tab" data-part="4">
@@ -472,13 +472,13 @@ argus: output of `cargo` reduced to its result. Running the same command again b
     <thead><tr><td><span class="sr">Connection</span></td><th scope="col">You need</th><th scope="col">Chat</th><th scope="col">Ask and plan</th><th scope="col">Change files</th><th scope="col">Review code</th></tr></thead>
     <tbody>
       <tr><th scope="row">Codex</th><td>The Codex command-line tool 0.160.0 or later, signed in on this Mac</td><td data-k="Chat" class="yes">Yes</td><td data-k="Ask and plan" class="yes">Yes</td><td data-k="Change files" class="yes">Yes</td><td data-k="Review code">No</td></tr>
-      <tr><th scope="row">A model on this Mac</th><td>Codex as above, and an open-weight model that is installed on this Mac</td><td data-k="Chat" class="yes">Yes</td><td data-k="Ask and plan" class="yes">Yes</td><td data-k="Change files" class="yes">Yes</td><td data-k="Review code">No</td></tr>
+      <tr><th scope="row">A model on this Mac</th><td>An open-weight model that is installed on this Mac. For Chat also Codex as above</td><td data-k="Chat" class="yes">Yes, with Codex</td><td data-k="Ask and plan" class="yes">Yes</td><td data-k="Change files" class="yes">Yes, with Argus’s own agent</td><td data-k="Review code" class="yes">Yes</td></tr>
       <tr><th scope="row">Claude</th><td>The Claude Code command-line tool, signed in on this Mac</td><td data-k="Chat">No</td><td data-k="Ask and plan" class="yes">Yes</td><td data-k="Change files" class="yes">Yes</td><td data-k="Review code">No</td></tr>
       <tr><th scope="row">OpenAI API</th><td>Your API key</td><td data-k="Chat">No</td><td data-k="Ask and plan" class="yes">Yes</td><td data-k="Change files" class="yes">Yes, with Argus’s own agent</td><td data-k="Review code" class="yes">Yes</td></tr>
       <tr><th scope="row">Anthropic API</th><td>Your API key</td><td data-k="Chat">No</td><td data-k="Ask and plan" class="yes">Yes</td><td data-k="Change files" class="yes">Yes, with Argus’s own agent</td><td data-k="Review code" class="yes">Yes</td></tr>
     </tbody>
   </table>
-  <p class="models__note">The templates, the automatic shortening of output and the cache check work only with Codex. Claude Code sends its requests straight to Anthropic, not through Argus. A model on this Mac is much weaker at coding than the large ones: it is good for questions and small changes. We have tried it with the real Codex and with llama.blood, a small model server that Argus can fetch, but with a tiny made-up model, not with a real one. When Docker keeps the model, Argus tells it a length of conversation that fits into the memory. The two APIs have not been tried with a real key yet: small test programs answered in the place of OpenAI and Anthropic. An API is paid for what it is used for. So when one of its models is only your default, Codex or Claude does the work on issues as long as one of them is connected.</p>
+  <p class="models__note">The templates, the automatic shortening of output and the cache check work only with Codex. Claude Code sends its requests straight to Anthropic, not through Argus. A model on this Mac is much weaker at coding than the large ones: it is good for questions and small changes. We have tried it with the real Codex and with llama.blood, a small model server that Argus can fetch, but with a tiny made-up model, not with a real one. Argus’s own agent we have tried with a program that stands in for a small model. When Docker keeps the model, Argus tells it a length of conversation that fits into the memory. The two APIs have not been tried with a real key yet: small test programs answered in the place of OpenAI and Anthropic. An API is paid for what it is used for. So when one of its models is only your default, Codex or Claude does the work on issues as long as one of them is connected.</p>
 </section>
 
 <section class="all" id="features">
@@ -558,17 +558,17 @@ argus: output of `cargo` reduced to its result. Running the same command again b
       <li><b>Install the engine.</b> “Set up Argus” opens by itself. It has four steps, and you need only the first one. The engine starts now and at every login. In a terminal, type <code>~/.local/bin/argus</code> where this page says <code>argus</code>.</li>
       <li><b>Connect Codex, if you also use it outside Argus.</b> Argus first shows you the lines it wants to write, and it keeps a backup of your Codex settings. A Codex session that is open keeps its old address: type <code>/new</code> in it.</li>
       <li><b>Shorten what commands print, if you like.</b> This adds a hook, a program that Codex runs before each command. Start <code>codex</code> in a terminal once and trust it there: until then it does nothing. The eight rules that are on work without it.</li>
-      <li><b>Connect your AI, if you need more than Codex.</b> Issues use Codex as you set it up. For Claude, add a model and make it the default. For reviews, and for issues without Codex or Claude Code, add an API key and a model.</li>
+      <li><b>Connect your AI, if you need more than Codex.</b> Issues use Codex as you set it up. For Claude, add a model and make it the default. For reviews, and for issues without Codex or Claude Code, add a model on this Mac, or an API key and a model.</li>
     </ol>
     <div class="need">
       <h3>What you need</h3>
       <ul>
         <li>A Mac with Apple silicon and macOS&nbsp;13.3 or later</li>
         <li>For chats: the Codex command-line tool, 0.160.0 or later, signed in</li>
-        <li>For a model on this Mac: also a model of Docker, Hugging Face, Ollama, LM Studio or llama.cpp, or 2.5 GB to download one, and 16 GB of memory. llama.blood needs macOS&nbsp;15 or later</li>
+        <li>For a model on this Mac: a model of Docker, Hugging Face, Ollama, LM Studio or llama.cpp, or 2.5 GB to download one, and 16 GB of memory. llama.blood needs macOS&nbsp;15 or later</li>
         <li>To work on issues: Codex or Claude, signed in, and a git repository with at least one commit. Argus can make your folder one</li>
         <li>For a workspace: computers on one Wi-Fi, LAN or VPN. At least one of them has a clone of the repositories. Agents of members without a clone need Argus 0.9.1 on both computers, and 0.10.0 to run tests there. For your agent: Codex 0.180.0 or Claude Code 2.1.302, or later, signed in, or an API key</li>
-        <li>To review code, and for Argus’s own agent: an OpenAI or Anthropic API key</li>
+        <li>To review code, and for Argus’s own agent: an OpenAI or Anthropic API key, or a model on this Mac</li>
         <li>To review or open pull requests: also the GitHub command-line tool, signed in</li>
         <li>Or build it from source: the <a href="{{ a.repo_url }}/blob/v{{ a.version }}/README.md">README</a> has the commands, and a text you can give to your agent</li>
       </ul>
